@@ -69,13 +69,13 @@ trophallaxis & {{CACE_TERM_TROPHALLAXIS_CLARITY}} & {{CACE_TERM_TROPHALLAXIS_APP
 
 ## Semantic Entropy Distribution
 
-Table \ref{tab:entropy_distribution} summarizes the distribution of semantic entropy across domains.
+Table \ref{tab:entropy_distribution} describes raw sentence-context occupancy entropy across domains. The percentage column includes all usable estimates in its denominator, including terms whose context or occupied-cluster counts make the two-bit threshold unattainable. Comparisons of percentages therefore also reflect differences in which terms could cross the threshold.
 
 \begin{table}[h]
 \centering
 \begin{tabular}{|l|c|c|c|}
 \hline
-\textbf{Domain} & \textbf{Mean $H$ (bits)} & \textbf{High-entropy terms (\%)} & \textbf{$N$} \\
+\textbf{Domain} & \textbf{Mean $H$ (bits)} & \textbf{$H > 2$ bits (\%)} & \textbf{$N$} \\
 \hline
 Economics & {{DOMAIN_ECONOMICS_ENTROPY}} & {{DOMAIN_ECONOMICS_HIGH_ENTROPY_PCT}} & {{DOMAIN_ECONOMICS_N_TERMS}} \\
 Power \& Labor & {{DOMAIN_POWER_AND_LABOR_ENTROPY}} & {{DOMAIN_POWER_AND_LABOR_HIGH_ENTROPY_PCT}} & {{DOMAIN_POWER_AND_LABOR_N_TERMS}} \\
@@ -84,10 +84,10 @@ Sex \& Reproduction & {{DOMAIN_SEX_AND_REPRODUCTION_ENTROPY}} & {{DOMAIN_SEX_AND
 Unit of Individuality & {{DOMAIN_UNIT_OF_INDIVIDUALITY_ENTROPY}} & {{DOMAIN_UNIT_OF_INDIVIDUALITY_HIGH_ENTROPY_PCT}} & {{DOMAIN_UNIT_OF_INDIVIDUALITY_N_TERMS}} \\
 Kin \& Relatedness & {{DOMAIN_KIN_AND_RELATEDNESS_ENTROPY}} & {{DOMAIN_KIN_AND_RELATEDNESS_HIGH_ENTROPY_PCT}} & {{DOMAIN_KIN_AND_RELATEDNESS_N_TERMS}} \\
 \hline
-\textbf{Overall} & {{CORPUS_OVERALL_ENTROPY}} & {{CORPUS_OVERALL_HIGH_ENTROPY_PCT}} & \textbf{ {{CORPUS_OVERALL_N_TERMS}} } \\
+\textbf{Overall} & {{CORPUS_OVERALL_ENTROPY}} & {{CORPUS_OVERALL_HIGH_ENTROPY_PCT}} & \textbf{{{CORPUS_OVERALL_N_TERMS}}} \\
 \hline
 \end{tabular}
-\caption{Distribution of sentence-context entropy $H(t)$ across Ento-Linguistic domains (Eq.~\ref{eq:semantic_entropy}; cluster-count rule in Methods). High-entropy terms exceed $H > 2.0$ bits; the statistic summarizes occupancy of computational clusters, not annotated senses. Normalized entropy divides by $\log_2 k_{\mathrm{occupied}}$ and is zero when one cluster is occupied. $N$ counts terms with usable estimates; Overall sums valid domain memberships, so a multi-domain term can count more than once, and its mean and high-entropy percentage use that same denominator.}
+\caption{Sentence-context occupancy entropy $H(t)$ across Ento-Linguistic domains (Eq.~\ref{eq:semantic_entropy}). $N$ includes all usable estimates. The Overall row counts valid domain memberships, so a multi-domain term can contribute more than once. Both its mean and its $H>2$ percentage use that membership count.}
 \label{tab:entropy_distribution}
 \end{table}
 

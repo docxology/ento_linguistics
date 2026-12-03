@@ -16,7 +16,7 @@ Domain labels come from seeds, compound-token overlap and fallback lexical patte
 
 The conceptual graph uses predefined categories and vocabulary overlap. The terminology graph uses actual shared-document counts among a stated high-frequency vocabulary subset. Its layout cannot be interpreted as a biological hierarchy.
 
-Domain entropy uses sentence contexts, TF-IDF and seeded KMeans. Excluded estimates do not enter means. Occupancy entropy is not a validated count of word senses. Entropy table totals sum valid domain memberships, so a multi-domain term can appear more than once.
+Domain entropy uses valid sentence-context estimates from TF-IDF and seeded KMeans. The raw entropy ceiling depends on the number of occupied clusters. Under the default cluster-count rule, the strict two-bit flag can occur only from 25 usable contexts onward and requires five occupied clusters. Reported flag percentages use all valid domain memberships, including terms that could not cross the cutoff. A multi-domain term contributes to each assigned domain. These statistics describe computational cluster occupancy.
 
 Occurrence-context framing proportions share the same definition across abstract and full-text layers. A marker match is a lexical proxy, not a judgment about an author's assumptions. CACE vocabulary penalties encode design choices. Defaults for missing estimates cannot independently demonstrate clarity or consistency.
 

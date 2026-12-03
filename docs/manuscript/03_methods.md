@@ -46,7 +46,9 @@ Terms with at least five usable sentence contexts undergo TF-IDF vectorization a
 H(t)=-\sum_{i=1}^{k}p_i\log_2p_i.
 \end{equation}
 
-The requested cluster count is $k=\max(2,\min(5,n-1,\max(2,\lfloor\sqrt{n}\rfloor)))$; occupied clusters may be fewer. Normalized entropy divides by $\log_2 k_{\mathrm{occupied}}$, with zero for a single occupied cluster. Only successfully computed estimates enter domain means; insufficient-context and computation failures are recorded as exclusions. Domain figures and statistical descriptives share this sentence-context calculation. The $H>2$ bits flag is exploratory, without independent calibration. Clusters are computational partitions, not annotated word senses; high entropy does not by itself demonstrate ambiguity or temporal semantic drift.
+The requested cluster count is $k=\max(2,\min(5,n-1,\max(2,\lfloor\sqrt{n}\rfloor)))$, where $n$ is the number of usable contexts. Occupied clusters may be fewer. The ceiling of raw entropy is $\log_2 k_{\mathrm{occupied}}$, so raw domain means combine estimates with different ceilings. Normalized entropy divides by that ceiling and is zero for a single occupied cluster. Only successfully computed estimates enter domain means. Insufficient-context and computation failures are recorded as exclusions.
+
+The exploratory $H>2$ bits flag requires at least 25 usable contexts for the default rule to request five clusters. If only four or fewer clusters are occupied, $H$ can reach at most two bits and the flag remains unset. Domain figures and statistical summaries use the same sentence-context calculation. The flag describes computational occupancy and has no independent word-sense calibration.
 
 ### Measurement Targets and Validation {#sec:measurement_validation}
 
