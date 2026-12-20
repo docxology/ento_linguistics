@@ -21,7 +21,7 @@ The renderer orders main sections, supplements, glossary, then bibliography. REA
 
 ## Build and edit
 
-Follow [manuscript authoring](../guides/authoring.md) for variables, captions, equations, and citations. The active configuration is [config.yaml](config.yaml); [references.bib](references.bib) and [preamble.tex](render/preamble.tex) provide bibliography and styling.
+Follow [manuscript authoring](../guides/authoring.md) for variables, captions, equations, and citations. The active configuration is [config.yaml](config.yaml); [references.bib](references.bib) supplies the bibliography. The [styling guide](render/README.md) describes the standalone LaTeX preamble.
 
 From the repository root, after valid core and network-reading generation:
 
