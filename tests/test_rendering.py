@@ -14,12 +14,15 @@ from pathlib import Path
 import pytest
 
 from pipeline.rendering import (
+    CANONICAL_MANUSCRIPT_SECTIONS,
     _apply_corpus_vars,
     _build_frontmatter,
+    _canonical_section_paths,
     _load_corpus_vars,
     _load_extension_vars,
     _postprocess_combined_tex,
     _write_title_page_tex,
+    build_pdf,
 )
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -516,3 +519,45 @@ def test_grouped_counts_survive_real_pandoc_conversion(tmp_path):
     )
     assert "Count 29,224." in result.stdout
     assert r"\{" not in result.stdout and r"\}" not in result.stdout
+
+
+# ═══════════════════════════════════════════════════════════════════════
+#  Canonical manuscript section validation
+# ═══════════════════════════════════════════════════════════════════════
+
+
+def _write_canonical_sections(directory: Path, *, omit: str | None = None) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    for name in CANONICAL_MANUSCRIPT_SECTIONS:
+        if name == omit:
+            continue
+        (directory / name).write_text("# Section\n", encoding="utf-8")
+
+
+def test_canonical_section_paths_preserve_declared_order(tmp_path: Path):
+    _write_canonical_sections(tmp_path)
+    paths = _canonical_section_paths(tmp_path)
+    assert [Path(path).name for path in paths] == list(CANONICAL_MANUSCRIPT_SECTIONS)
+
+
+def test_canonical_section_paths_reject_missing_section(tmp_path: Path):
+    _write_canonical_sections(tmp_path, omit="03_methods.md")
+    with pytest.raises(FileNotFoundError, match="03_methods.md"):
+        _canonical_section_paths(tmp_path)
+
+
+def test_build_pdf_rejects_missing_section_before_rendering(tmp_path: Path, monkeypatch):
+    import pipeline.rendering as rendering
+
+    project_root = tmp_path / "project"
+    module_dir = project_root / "src" / "pipeline"
+    module_dir.mkdir(parents=True)
+    module_file = module_dir / "rendering.py"
+    module_file.write_text("# stand-in module path\n", encoding="utf-8")
+    _write_canonical_sections(project_root / "docs" / "manuscript", omit="05_discussion.md")
+    monkeypatch.setattr(rendering, "__file__", str(module_file))
+
+    with pytest.raises(FileNotFoundError, match="05_discussion.md"):
+        build_pdf()
+
+    assert not (project_root / "output" / "pdf" / "temp_combined.md").exists()

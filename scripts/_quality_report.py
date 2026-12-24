@@ -60,6 +60,11 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=Path(__file__).resolve().parent.parent / "output" / "reports",
         help="Directory to save quality reports (default: project/output/reports).",
     )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit with non-zero status when validation records an error.",
+    )
     return parser.parse_args(argv)
 
 
@@ -72,17 +77,21 @@ def main() -> None:
     # Markdown validation
     markdown_issues = {}
     try:
-        markdown_issues = validate_markdown(str(args.manuscript_dir), ".")
+        markdown_issues = validate_markdown(str(args.manuscript_dir), strict=args.strict)
         log_substep(f"Markdown validation: {markdown_issues.get('status', 'unknown')}", logger)
+        if markdown_issues.get("status") == "error":
+            error_agg.add_error(
+                error_type="validation_error",
+                message=f"Markdown validation unavailable: {markdown_issues.get('error', 'unknown error')}",
+                stage="quality_report",
+                severity="warning",
+            )
     except Exception as exc:
-        error_agg["validation_errors"] = error_agg.get("validation_errors", [])
-        error_agg["validation_errors"].append(
-            {
-                "error_type": "validation_error",
-                "message": f"Markdown validation skipped: {exc}",
-                "stage": "quality_report",
-                "severity": "warning",
-            }
+        error_agg.add_error(
+            error_type="validation_error",
+            message=f"Markdown validation skipped: {exc}",
+            stage="quality_report",
+            severity="warning",
         )
 
     # Quality analysis
@@ -164,6 +173,8 @@ def main() -> None:
     save_pipeline_report(report, args.output_dir)
 
     logger.info(f"✅ Quality report generated at {json_path}")
+    if args.strict and summary["errors"].get("total_errors", 0):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

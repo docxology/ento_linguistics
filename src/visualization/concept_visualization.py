@@ -747,8 +747,13 @@ class ConceptVisualizer:
         term_counts = [domain_data[d].get("term_count", 0) for d in domains]
         _bar(axes[0, 0], term_counts, "Number of Terms", "Terminology Count per Domain")
 
-        # Panel (0,1): avg confidence
-        conf = [float(domain_data[d].get("avg_confidence", 0.0)) for d in domains]
+        # Panel (0,1): avg confidence (unavailable metrics render as n/a)
+        conf = [
+            float(domain_data[d]["avg_confidence"])
+            if domain_data[d].get("avg_confidence") is not None
+            else float("nan")
+            for d in domains
+        ]
         _bar(axes[0, 1], conf, "Rule score (0–1)", "Extraction rule score", fmt=".3f")
 
         # Panel (1,0): total frequency
@@ -799,7 +804,8 @@ class ConceptVisualizer:
                     if domain in getattr(t, "domains", []) and len(getattr(t, "domains", [])) > 1
                 )
             else:
-                count = len(domain_data[domain].get("bridging_terms", set()))
+                entries = domain_data[domain].get("bridging_terms")
+                count = len(entries) if entries is not None else float("nan")
             bridging.append(count)
         _bar(axes[2, 0], bridging, "Number of Bridging Terms", "Cross-Domain Bridging Terms")
 

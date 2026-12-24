@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import codecs
 import hashlib
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import BinaryIO, TypedDict
 from zipfile import ZipFile
@@ -99,3 +101,29 @@ def nltk_resource_fingerprints() -> NltkResourceFingerprints:
         "stopwords_english": _resource_sha256("corpora/stopwords/english"),
         "wordnet": _resource_sha256("corpora/wordnet/"),
     }
+
+
+@contextmanager
+def trusted_regex_timeout() -> Iterator[None]:
+    """Lift NLTK's ReDoS wall-clock guard for trusted corpus tokenization.
+
+    NLTK's built-in Punkt sentence pattern is applied to local corpus text,
+    not caller-supplied patterns. Large OCR documents can legitimately need
+    more than the default five seconds; newer NLTK releases expose the cap
+    through ``nltk.redos.DEFAULT_TIMEOUT`` while older releases have no
+    guard. The previous value is restored after tokenization.
+    """
+    try:
+        import nltk.redos as redos
+    except ImportError:
+        yield
+        return
+    original = getattr(redos, "DEFAULT_TIMEOUT", None)
+    if original is None:
+        yield
+        return
+    redos.DEFAULT_TIMEOUT = None
+    try:
+        yield
+    finally:
+        redos.DEFAULT_TIMEOUT = original

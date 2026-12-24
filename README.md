@@ -68,7 +68,7 @@ Use **Python 3.11 or newer** and [uv](https://docs.astral.sh/uv/). Run commands 
 git clone https://github.com/docxology/ento_linguistics.git
 cd ento_linguistics
 uv sync --frozen --extra dev
-uv run python -m nltk.downloader -d .venv/nltk_data stopwords punkt_tab wordnet omw-1.4
+uv run python scripts/_setup_nltk.py
 ~~~
 
 Read the existing paper without running analyses. To reproduce the stored corpus results:
@@ -92,10 +92,12 @@ The build writes [output/pdf/ento_linguistics_combined.pdf](output/pdf/ento_ling
 ## Test and validate
 
 ~~~bash
-uv run pytest tests/ --cov=src --cov-report=term-missing
+uv run python scripts/verify.py
 ~~~
 
-Run tests and generation sequentially. The configured coverage floor is **90% combined statement/branch coverage**. The published v1.2.1 validation run recorded **1,802 passed, eight external-template skips, and 91.45% combined coverage**; these are captured results, not a claim that every later checkout has been rerun. The v1.3.0 full run passed **1,833 tests with eight skips and 91.98% combined coverage**; the v1.3.1 release run passed **1,856 tests with eight skips and 91.99% combined coverage** (see [release verification](docs/reference/release-v1.3.1.md)). Earlier independent approvals retain their exact candidate scope.
+`scripts/verify.py` runs the full test suite with the configured 90% combined statement/branch coverage floor and validates the analysis manifest plus both network-extension receipts. Hosted CI is not available for this repository, so run the gate before pushing; `--skip-tests` checks only the receipts. The same suite can be run directly with `uv run pytest tests/ --cov=src --cov-report=term-missing`.
+
+Run tests and generation sequentially. The published v1.2.1 validation run recorded **1,802 passed, eight external-template skips, and 91.45% combined coverage**; these are captured results, not a claim that every later checkout has been rerun. The v1.3.0 full run passed **1,833 tests with eight skips and 91.98% combined coverage**; the v1.3.1 release run passed **1,856 tests with eight skips and 91.99% combined coverage** (see [release verification](docs/reference/release-v1.3.1.md)). Earlier independent approvals retain their exact candidate scope.
 
 Content receipts bind actual corpus, source, dependency-lock, NLTK resource, and output bytes. The strict renderer rejects stale receipts and unresolved placeholders. [Validation](docs/guides/validation.md) explains numerical controls, custody checks, figure inspection, and PDF verification.
 

@@ -913,8 +913,13 @@ class DomainAnalyzer:
         """
         from nltk.tokenize import sent_tokenize
 
-        # Tokenize every text once; reuse the sentence lists for all terms
-        tokenized_texts = [sent_tokenize(text) for text in texts]
+        from core.nltk_resources import trusted_regex_timeout
+
+        # Tokenize every text once; reuse the sentence lists for all terms.
+        # The local corpus is trusted, and large OCR documents can legitimately
+        # exceed NLTK's default regex timeout during sentence splitting.
+        with trusted_regex_timeout():
+            tokenized_texts = [sent_tokenize(text) for text in texts]
 
         # ── Inverted part-token index (pruning only; regex decides) ──
         part_re = re.compile(r"[a-z0-9]+")

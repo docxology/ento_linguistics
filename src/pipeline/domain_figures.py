@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from statistics import fmean
 from typing import Any
 
 from analysis.domain_analysis import DomainAnalyzer
@@ -238,9 +239,9 @@ class DomainFigureGenerator:
         frequencies = [obj.frequency for obj in term_objects]
 
         # Use gradient colormap for visual richness
-        from matplotlib import cm
+        import matplotlib
 
-        cmap = cm.get_cmap("viridis", len(terms))
+        cmap = matplotlib.colormaps["viridis"].resampled(len(terms))
         bar_colors = [cmap(i / max(len(terms) - 1, 1)) for i in range(len(terms))]
         bars = ax.bar(
             range(len(terms)),
@@ -309,9 +310,9 @@ class DomainFigureGenerator:
         context_counts = [len(amb["contexts"]) for amb in ambiguities]
 
         # Use gradient colormap for visual richness
-        from matplotlib import cm
+        import matplotlib
 
-        cmap = cm.get_cmap("plasma", len(terms))
+        cmap = matplotlib.colormaps["plasma"].resampled(len(terms))
         bar_colors = [cmap(i / max(len(terms) - 1, 1)) for i in range(len(terms))]
         ax.bar(
             range(len(terms)),
@@ -462,6 +463,56 @@ class DomainFigureGenerator:
 
         return str(filepath)
 
+    def _build_comparison_data(self, successful_domains: dict[str, Any]) -> dict[str, dict[str, Any]]:
+        """Build comparison metrics from the per-domain analysis exports.
+
+        Confidence is the mean of recorded per-term confidence values and
+        bridging terms are terms whose recorded domains overlap. Metrics that
+        the source analysis does not provide are left as ``None`` so the
+        comparison plot renders them as unavailable instead of publishing a
+        fabricated score or an empty bridge list.
+        """
+        loaded: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+        for name, results in successful_domains.items():
+            analysis_file = self.data_dir / f"{name}_analysis.json"
+            if not analysis_file.exists():
+                continue
+            with open(analysis_file, "r", encoding="utf-8") as handle:
+                analysis_data = json.load(handle)
+            terms = analysis_data.get("extracted_terms", {})
+            loaded[name] = (results, terms if isinstance(terms, dict) else {})
+
+        memberships: dict[str, set[str]] = {}
+        for name, (_, terms) in loaded.items():
+            for term_text, term_data in terms.items():
+                if not isinstance(term_data, dict):
+                    continue
+                domains = term_data.get("domains")
+                if isinstance(domains, list):
+                    for domain in domains:
+                        memberships.setdefault(term_text, set()).add(domain)
+                else:
+                    memberships.setdefault(term_text, set()).add(name)
+
+        comparison_data: dict[str, dict[str, Any]] = {}
+        for name, (results, terms) in loaded.items():
+            confidences = [
+                float(term_data["confidence"])
+                for term_data in terms.values()
+                if isinstance(term_data, dict) and isinstance(term_data.get("confidence"), (int, float))
+            ]
+            comparison_data[name] = {
+                "term_count": results.get("terms_visualized", 0),
+                "total_frequency": sum(
+                    term_data.get("frequency", 0) for term_data in terms.values() if isinstance(term_data, dict)
+                ),
+                "avg_confidence": fmean(confidences) if confidences else None,
+                "bridging_terms": sorted(
+                    term_text for term_text, domains in memberships.items() if name in domains and len(domains) > 1
+                ),
+            }
+        return comparison_data
+
     def _generate_comparative_figures(
         self, domain_results: dict[str, Any], corpus_file: Path | None = None
     ) -> dict[str, str]:
@@ -480,24 +531,7 @@ class DomainFigureGenerator:
         successful_domains = {name: results for name, results in domain_results.items() if "error" not in results}
 
         if len(successful_domains) > 1:
-            # Create domain comparison data
-            domain_data = {}
-            for name, results in successful_domains.items():
-                # Load domain analysis data
-                analysis_file = self.data_dir / f"{name}_analysis.json"
-                if analysis_file.exists():
-                    with open(analysis_file, "r") as f:
-                        analysis_data = json.load(f)
-
-                    domain_data[name] = {
-                        "term_count": results.get("terms_visualized", 0),
-                        "total_frequency": sum(
-                            term_data.get("frequency", 0)
-                            for term_data in analysis_data.get("extracted_terms", {}).values()
-                        ),
-                        "avg_confidence": 0.8,  # Placeholder
-                        "bridging_terms": [],  # Would need cross-domain analysis
-                    }
+            domain_data = self._build_comparison_data(successful_domains)
 
             if domain_data:
                 self.visualizer.create_domain_comparison_plot(
