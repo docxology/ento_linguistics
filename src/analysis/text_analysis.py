@@ -16,6 +16,8 @@ from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import sent_tokenize, word_tokenize
 
+from core.nltk_resources import trusted_regex_timeout
+
 __all__ = [
     "SCIENTIFIC_STOP_WORDS",
     "LinguisticFeatureExtractor",
@@ -135,7 +137,8 @@ class TextProcessor:
         Returns:
             List of sentences
         """
-        return sent_tokenize(text)
+        with trusted_regex_timeout():
+            return sent_tokenize(text)
 
     def tokenize_words(self, text: str, preserve_scientific: bool = True) -> list[str]:
         """Tokenize text into words with scientific term preservation.
@@ -148,7 +151,8 @@ class TextProcessor:
             List of word tokens
         """
         # First pass: standard tokenization
-        tokens = word_tokenize(text)
+        with trusted_regex_timeout():
+            tokens = word_tokenize(text)
 
         if preserve_scientific:
             # Preserve scientific terms: O(n) set-lookup per token
@@ -410,7 +414,8 @@ class LinguisticFeatureExtractor:
         Returns:
             Dictionary of complexity metrics
         """
-        sentences = sent_tokenize(text)
+        with trusted_regex_timeout():
+            sentences = sent_tokenize(text)
         words = text.split()
 
         if not sentences:

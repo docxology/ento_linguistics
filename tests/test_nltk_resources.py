@@ -94,3 +94,91 @@ def test_analysis_signature_rejects_whitespace_stopwords_in_zip(tmp_path: Path) 
     # When its container has bytes, then empty selected payload still fails.
     with pytest.raises(subprocess.CalledProcessError):
         _signature(tmp_path)
+
+
+def _write_zip(path: Path, member: str, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(path, "w") as archive:
+        archive.writestr(member, text)
+
+
+def test_pinned_archive_rejects_checksum_mismatch(tmp_path: Path) -> None:
+    from core.nltk_setup import PinnedResource, _ensure_archive
+
+    source = tmp_path / "source.zip"
+    _write_zip(source, "wordnet/README", "demo")
+    resource = PinnedResource(
+        name="wordnet",
+        url=source.as_uri(),
+        sha256="0" * 64,
+        archive_path="corpora/wordnet.zip",
+        extract_to="corpora",
+    )
+
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        _ensure_archive(resource, tmp_path / "data")
+
+    assert not (tmp_path / "data" / "corpora" / "wordnet.zip").exists()
+    assert not list((tmp_path / "data").glob("**/*.part"))
+
+
+def test_pinned_archive_reuses_verified_download(tmp_path: Path) -> None:
+    from core.nltk_setup import PinnedResource, _archive_sha256, _ensure_archive
+
+    source = tmp_path / "source.zip"
+    _write_zip(source, "wordnet/README", "demo")
+    resource = PinnedResource(
+        name="wordnet",
+        url=source.as_uri(),
+        sha256=_archive_sha256(source),
+        archive_path="corpora/wordnet.zip",
+        extract_to="corpora",
+    )
+
+    archive = _ensure_archive(resource, tmp_path / "data")
+    assert archive.read_bytes() == source.read_bytes()
+
+    source.unlink()
+    assert _ensure_archive(resource, tmp_path / "data") == archive
+
+
+def test_pinned_fingerprints_match_installed_data() -> None:
+    from core.nltk_resources import nltk_resource_fingerprints
+    from core.nltk_setup import PINNED_FINGERPRINTS
+
+    data_root = Path(__file__).resolve().parents[1] / ".venv" / "nltk_data"
+    if not data_root.is_dir():
+        pytest.skip("pinned NLTK data not installed; run scripts/_setup_nltk.py")
+    original = list(nltk.data.path)
+    nltk.data.path[:] = [str(data_root)]
+    try:
+        assert dict(nltk_resource_fingerprints()) == PINNED_FINGERPRINTS
+    finally:
+        nltk.data.path[:] = original
+
+
+def test_verify_rejects_shadowing_installation(tmp_path: Path) -> None:
+    from core.nltk_setup import verify_installed_nltk_data
+
+    data_root = Path(__file__).resolve().parents[1] / ".venv" / "nltk_data"
+    if not data_root.is_dir():
+        pytest.skip("pinned NLTK data not installed; run scripts/_setup_nltk.py")
+    shutil.copytree(data_root / "corpora/wordnet", tmp_path / "corpora/wordnet")
+    original = list(nltk.data.path)
+    nltk.data.path[:] = [str(tmp_path), str(data_root)]
+    try:
+        with pytest.raises(ValueError, match="instead of the pinned data"):
+            verify_installed_nltk_data(data_root)
+    finally:
+        nltk.data.path[:] = original
+
+
+def test_trusted_regex_timeout_lifts_and_restores_default() -> None:
+    import nltk.redos
+
+    from core.nltk_resources import trusted_regex_timeout
+
+    original = nltk.redos.DEFAULT_TIMEOUT
+    with trusted_regex_timeout():
+        assert nltk.redos.DEFAULT_TIMEOUT is None
+    assert nltk.redos.DEFAULT_TIMEOUT == original

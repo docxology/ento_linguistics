@@ -231,3 +231,77 @@ class TestMainFunction:
             "errors",
         }
         assert expected_keys.issubset(set(report.keys())), f"Missing keys: {expected_keys - set(report.keys())}"
+
+
+def _load_quality_report_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("_quality_report_for_tests", SCRIPTS_DIR / "_quality_report.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class TestFallbackErrorHandling:
+    """Fallback aggregation must record errors instead of raising TypeError."""
+
+    def test_validation_exception_is_recorded_without_typeerror(self, tmp_path: Path, monkeypatch):
+        module = _load_quality_report_module()
+        seen = {}
+
+        def failing_validate(markdown_path, strict=False):
+            seen["markdown_path"] = markdown_path
+            seen["strict"] = strict
+            raise RuntimeError("validator unavailable")
+
+        monkeypatch.setattr(module, "validate_markdown", failing_validate)
+        monkeypatch.setattr(module, "verify_output_integrity", lambda *args, **kwargs: {})
+        out_dir = tmp_path / "reports"
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "_quality_report.py",
+                "--manuscript-dir",
+                str(tmp_path),
+                "--output-dir",
+                str(out_dir),
+            ],
+        )
+
+        module.main()
+
+        report = json.loads((out_dir / "quality_report.json").read_text())
+        assert report["errors"]["total_errors"] >= 1
+        assert "validator unavailable" in json.dumps(report["errors"])
+        assert seen["markdown_path"] == str(tmp_path)
+        assert seen["strict"] is False
+
+    def test_strict_exits_nonzero_when_validation_records_error(self, tmp_path: Path, monkeypatch):
+        module = _load_quality_report_module()
+        monkeypatch.setattr(
+            module,
+            "validate_markdown",
+            lambda *args, **kwargs: {"status": "error", "error": "No module named 'infrastructure'"},
+        )
+        monkeypatch.setattr(module, "verify_output_integrity", lambda *args, **kwargs: {})
+        out_dir = tmp_path / "reports"
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "_quality_report.py",
+                "--manuscript-dir",
+                str(tmp_path),
+                "--output-dir",
+                str(out_dir),
+                "--strict",
+            ],
+        )
+
+        with pytest.raises(SystemExit) as excinfo:
+            module.main()
+
+        assert excinfo.value.code == 1
+        report = json.loads((out_dir / "quality_report.json").read_text())
+        assert "Markdown validation unavailable" in json.dumps(report["errors"])

@@ -27,6 +27,8 @@ tested). The standalone renderer is the paper acceptance path; several older rep
 | `_register_manuscript_figures.py` | Sync `figure_registry.json` from actual PNGs in `output/figures/` | `src/visualization/figure_manager.py` | `uv run python scripts/_register_manuscript_figures.py` |
 | `_render_pdf_override.py` | Combined PDF via Pandoc/XeLaTeX; `{{KEY}}` substitution | `src/pipeline/rendering.py` | `uv run python scripts/_render_pdf_override.py --strict-templates` |
 | `_scientific_simulation.py` | Simulation workflows | `src/pipeline/simulation.py`, `src/data/data_generator.py` | `uv run python scripts/_scientific_simulation.py` |
+| `_setup_nltk.py` | Download and verify pinned NLTK archives (`--check` verifies only) | `src/core/nltk_setup.py` | `uv run python scripts/_setup_nltk.py` |
+| `verify.py` | Local quality gate: tests, coverage and receipt validation | `src/pipeline/quality_gate.py` | `uv run python scripts/verify.py` |
 
 ## Execution and outputs
 

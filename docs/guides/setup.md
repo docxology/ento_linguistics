@@ -8,14 +8,14 @@ Use Python 3.10 or newer and uv. From the repository root:
 
 ~~~bash
 uv sync --frozen --extra dev
-uv run python -m nltk.downloader -d .venv/nltk_data stopwords punkt_tab wordnet omw-1.4
+uv run python scripts/_setup_nltk.py
 ~~~
 
 The dev extra includes pytest, coverage support, and the local HTTP test server. A default sync without that extra may remove test dependencies.
 
-The English pipeline consumes punkt_tab, English stopwords, and WordNet. Open Multilingual WordNet is included in the installation command for compatibility with other NLTK uses, but is outside this English pipeline's resource receipt.
+The English pipeline consumes punkt_tab, English stopwords, and WordNet. Open Multilingual WordNet is included in the pinned set for compatibility with other NLTK uses, but is outside this English pipeline's resource receipt. `scripts/_setup_nltk.py` downloads the pinned `nltk_data` Git blobs, verifies each archive SHA-256, extracts them under `.venv/nltk_data`, and checks the resulting resource fingerprints against the committed archive pins. Re-run `uv run python scripts/_setup_nltk.py --check` to verify an existing installation without downloading.
 
-NLTK searches its configured locations in order. A user-level installation may shadow the project-local download; the analysis identity hashes the resources actually selected. Missing, empty, or whitespace-only selected resources fail. Hashes identify contents but do not vendor or automatically restore those downloads.
+NLTK searches its configured locations in order. A user-level installation may shadow the project-local download; if the verification reports a different selected path, set `NLTK_DATA` to the project directory (for example `export NLTK_DATA="$PWD/.venv/nltk_data"`) or remove the shadowing copy. The analysis identity hashes the resources actually selected. Missing, empty, or whitespace-only selected resources fail. Hashes identify contents but do not vendor or automatically restore those downloads.
 
 ## Corpus files and resources
 

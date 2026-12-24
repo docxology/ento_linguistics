@@ -130,10 +130,15 @@ def main() -> None:
     args = _parse_args()
     result = run_checks(args.manuscript_dir)
     validation_messages: list[str] = []
+    validation_errors: list[str] = []
 
     # Run additional validation passes
     try:
-        markdown_result = validate_markdown(str(args.manuscript_dir), ".")
+        markdown_result = validate_markdown(str(args.manuscript_dir), strict=args.strict)
+        if markdown_result.get("status") == "error":
+            error = markdown_result.get("error", "unknown error")
+            validation_messages.append(f"Markdown validation unavailable: {error}")
+            validation_errors.append(f"Markdown validation unavailable: {error}")
         markdown_issues = markdown_result.get("issues") or []
         if markdown_issues:
             validation_messages.append(f"Markdown validation issues: {len(markdown_issues)}")
@@ -145,6 +150,10 @@ def main() -> None:
         combined_pdf = project_root / "output" / "pdf" / "ento_linguistics_combined.pdf"
         if combined_pdf.exists():
             pdf_report = validate_pdf_rendering(combined_pdf)
+            if pdf_report.get("status") == "error":
+                error = pdf_report.get("error", "unknown error")
+                validation_messages.append(f"PDF validation unavailable: {error}")
+                validation_errors.append(f"PDF validation unavailable: {error}")
             if pdf_report.get("issues", {}).get("total_issues", 0) > 0:
                 validation_messages.append("PDF validation found issues")
     except Exception as exc:
@@ -165,6 +174,7 @@ def main() -> None:
     if args.json:
         payload = asdict(result)
         payload["validation_messages"] = validation_messages
+        payload["validation_errors"] = validation_errors
         print(json.dumps(payload, indent=2))  # Keep JSON output as-is for machine consumption
     else:
         logger.info(f"Manuscript dir: {args.manuscript_dir}")
@@ -187,7 +197,7 @@ def main() -> None:
         for msg in validation_messages:
             logger.info(f"ℹ️  {msg}")
 
-    if args.strict and not result.is_clean():
+    if args.strict and (not result.is_clean() or validation_errors):
         sys.exit(1)
 
 

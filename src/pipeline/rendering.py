@@ -559,6 +559,44 @@ def run_latex_command(command: list[str], output_dir: Path) -> None:
         )
 
 
+CANONICAL_MANUSCRIPT_SECTIONS = (
+    "01_abstract.md",
+    "02_introduction.md",
+    "03_methods.md",
+    "04a_corpus_and_networks.md",
+    "04b_domain_findings.md",
+    "05_discussion.md",
+    "06_conclusion.md",
+    "07_related_work.md",
+    "08_acknowledgments.md",
+    "S01a_text_and_extraction.md",
+    "S01b_analysis_infrastructure.md",
+    "S02_supplemental_results.md",
+    "S03a_theoretical_extensions.md",
+    "S03b_case_studies.md",
+    "98_symbols_glossary.md",
+    "99_references.md",
+)
+
+
+def _canonical_section_paths(manuscript_dir: Path) -> list[str]:
+    """Return ordered canonical manuscript sections or fail when any is missing.
+
+    Args:
+        manuscript_dir: Directory holding the canonical manuscript sections.
+
+    Returns:
+        Ordered absolute paths for every canonical section.
+
+    Raises:
+        FileNotFoundError: When one or more canonical section files are absent.
+    """
+    missing = [name for name in CANONICAL_MANUSCRIPT_SECTIONS if not (manuscript_dir / name).is_file()]
+    if missing:
+        raise FileNotFoundError("Missing canonical manuscript section(s): " + ", ".join(missing))
+    return [str(manuscript_dir / name) for name in CANONICAL_MANUSCRIPT_SECTIONS]
+
+
 def build_pdf(strict_templates: bool = False) -> None:
     strict = strict_templates or os.environ.get("STRICT_TEMPLATE_VARS", "").lower() in (
         "1",
@@ -570,6 +608,9 @@ def build_pdf(strict_templates: bool = False) -> None:
     output_dir = project_root / "output" / "pdf"
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # Validate the canonical section list before any rendering work.
+    input_files = _canonical_section_paths(manuscript_dir)
+
     # Publication rendering requires a completed, unchanged analysis run.
     # Resolving placeholders alone cannot detect stale or mixed outputs.
     from core.provenance import validate_analysis_manifest
@@ -577,26 +618,6 @@ def build_pdf(strict_templates: bool = False) -> None:
     validate_analysis_manifest(project_root)
 
     output_file = output_dir / "ento_linguistics_combined.pdf"
-
-    # Define file order
-    files = [
-        "01_abstract.md",
-        "02_introduction.md",
-        "03_methods.md",
-        "04a_corpus_and_networks.md",
-        "04b_domain_findings.md",
-        "05_discussion.md",
-        "06_conclusion.md",
-        "07_related_work.md",
-        "08_acknowledgments.md",
-        "S01a_text_and_extraction.md",
-        "S01b_analysis_infrastructure.md",
-        "S02_supplemental_results.md",
-        "S03a_theoretical_extensions.md",
-        "S03b_case_studies.md",
-        "98_symbols_glossary.md",
-        "99_references.md",
-    ]
 
     # ── Parse cover page metadata from config.yaml ────────────────────
     config_path = manuscript_dir / "config.yaml"
@@ -608,19 +629,10 @@ def build_pdf(strict_templates: bool = False) -> None:
     # Load corpus statistics for template variable substitution
     corpus_vars = _load_corpus_vars(project_root)
     corpus_vars.update(_load_extension_vars(project_root))
-    if any("{{NETREAD_" in (manuscript_dir / name).read_text() for name in files if (manuscript_dir / name).is_file()):
+    if any("{{NETREAD_" in (manuscript_dir / name).read_text() for name in CANONICAL_MANUSCRIPT_SECTIONS):
         from research.network_reading.study import template_values
 
         corpus_vars.update(template_values(project_root))
-
-    # Verify files exist and concatenate
-    input_files = []
-    for f in files:
-        path = manuscript_dir / f
-        if path.exists():
-            input_files.append(str(path))
-        else:
-            print(f"Warning: File not found: {path}")
 
     for f_path in input_files:
         with open(f_path, "r") as f:

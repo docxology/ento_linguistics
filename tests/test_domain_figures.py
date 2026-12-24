@@ -423,6 +423,53 @@ class TestComparativeFigures:
         }
         assert generator._generate_comparative_figures(results) == {}
 
+    def test_comparison_metrics_use_recorded_confidence_and_domains(self, generator: DomainFigureGenerator) -> None:
+        analyses = {
+            "economics": {
+                "shared": {"frequency": 3, "confidence": 0.6, "domains": ["economics", "kin_and_relatedness"]},
+                "unique": {"frequency": 1, "confidence": 0.8, "domains": ["economics"]},
+            },
+            "kin_and_relatedness": {
+                "shared": {"frequency": 2, "confidence": 0.4, "domains": ["economics", "kin_and_relatedness"]},
+            },
+        }
+        for domain, extracted in analyses.items():
+            with open(generator.data_dir / f"{domain}_analysis.json", "w", encoding="utf-8") as handle:
+                json.dump({"extracted_terms": extracted}, handle)
+
+        comparison = generator._build_comparison_data(
+            {name: {"terms_visualized": len(data)} for name, data in analyses.items()}
+        )
+
+        assert comparison["economics"]["avg_confidence"] == pytest.approx(0.7)
+        assert comparison["kin_and_relatedness"]["avg_confidence"] == pytest.approx(0.4)
+        assert comparison["economics"]["bridging_terms"] == ["shared"]
+        assert comparison["kin_and_relatedness"]["bridging_terms"] == ["shared"]
+
+    def test_comparison_metrics_mark_unavailable_confidence(
+        self, generator: DomainFigureGenerator, monkeypatch
+    ) -> None:
+        for domain in ("economics", "kin_and_relatedness"):
+            with open(generator.data_dir / f"{domain}_analysis.json", "w", encoding="utf-8") as handle:
+                json.dump({"extracted_terms": {f"{domain}_term": {"frequency": 2}}}, handle)
+
+        captured: dict = {}
+        original = generator.visualizer.create_domain_comparison_plot
+
+        def capture(domain_data, *args, **kwargs):
+            captured.update(domain_data)
+            return original(domain_data, *args, **kwargs)
+
+        monkeypatch.setattr(generator.visualizer, "create_domain_comparison_plot", capture)
+        figures = generator._generate_comparative_figures(
+            {"economics": {"terms_visualized": 1}, "kin_and_relatedness": {"terms_visualized": 1}}
+        )
+
+        assert "domain_comparison" in figures
+        for domain_data in captured.values():
+            assert domain_data["avg_confidence"] is None
+            assert domain_data["avg_confidence"] != 0.8
+
 
 # ────────────────────────────── CLI entry point ────────────────────────────
 # main() is exercised in-process; its only external write (the figure

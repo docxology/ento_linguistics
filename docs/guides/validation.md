@@ -5,12 +5,14 @@
 Run from the repository root after installing development dependencies and NLTK resources.
 
 ~~~bash
-uv run pytest tests/ --cov=src --cov-report=term-missing
+uv run python scripts/verify.py
 uv run python scripts/02_generate_figures.py
 PYTHONPATH=src uv run python -m research.network_reading.study --root .
 PYTHONPATH=src uv run python -m pipeline.corpus_audit --require-analysis
 uv run python scripts/_render_pdf_override.py --strict-templates
 ~~~
+
+`scripts/verify.py` is the local quality gate: it validates the analysis manifest and both network-extension receipts, then runs the full test suite with the configured 90% combined statement/branch coverage floor. Use `--skip-tests` for a receipt-only check. Hosted CI is not configured, so run this gate (or the underlying `uv run pytest tests/ --cov=src --cov-report=term-missing` command) before pushing.
 
 Keep tests and regeneration sequential: some historical tests inspect generated artifacts. Development and manuscript builds must use the same source snapshot. The full analysis command regenerates figures and small data exports, preserves fingerprint-checked expensive caches, and rebuilds auxiliary source layers when their inputs or implementation change.
 

@@ -252,3 +252,84 @@ class TestDefaultPaths:
             "missing_references_block",
             "validation_messages",
         }
+
+
+class TestStrictValidation:
+    """Strict mode must surface unavailable validators instead of passing."""
+
+    def test_validate_markdown_receives_explicit_strict_flag(self, tmp_path: Path, monkeypatch):
+        (tmp_path / "98_symbols_glossary.md").write_text(
+            "<!-- BEGIN: AUTO-API-GLOSSARY -->\n<!-- END: AUTO-API-GLOSSARY -->"
+        )
+        (tmp_path / "99_references.md").write_text(r"\bibliography{references}")
+        seen = {}
+
+        def fake_validate_markdown(markdown_path, strict=False):
+            seen["markdown_path"] = markdown_path
+            seen["strict"] = strict
+            return {"status": "validated", "issues": []}
+
+        monkeypatch.setattr(_preflight, "validate_markdown", fake_validate_markdown)
+        monkeypatch.setattr(
+            _preflight, "validate_pdf_rendering", lambda *args, **kwargs: {"status": "validated", "issues": {}}
+        )
+        monkeypatch.setattr(_preflight, "verify_output_integrity", lambda *args, **kwargs: None)
+        monkeypatch.setattr(_preflight, "analyze_document_quality", lambda *args, **kwargs: {})
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["_manuscript_preflight.py", "--manuscript-dir", str(tmp_path), "--strict"],
+        )
+
+        _preflight.main()
+
+        assert seen["markdown_path"] == str(tmp_path)
+        assert seen["strict"] is True
+
+    def test_strict_exits_nonzero_when_validator_unavailable(self, tmp_path: Path, monkeypatch, caplog):
+        (tmp_path / "98_symbols_glossary.md").write_text(
+            "<!-- BEGIN: AUTO-API-GLOSSARY -->\n<!-- END: AUTO-API-GLOSSARY -->"
+        )
+        (tmp_path / "99_references.md").write_text(r"\bibliography{references}")
+        monkeypatch.setattr(
+            _preflight,
+            "validate_markdown",
+            lambda *args, **kwargs: {"status": "error", "error": "No module named 'infrastructure'"},
+        )
+        monkeypatch.setattr(_preflight, "verify_output_integrity", lambda *args, **kwargs: None)
+        monkeypatch.setattr(_preflight, "analyze_document_quality", lambda *args, **kwargs: {})
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["_manuscript_preflight.py", "--manuscript-dir", str(tmp_path), "--strict"],
+        )
+
+        with caplog.at_level("INFO"), pytest.raises(SystemExit) as excinfo:
+            _preflight.main()
+
+        assert excinfo.value.code == 1
+        assert "Markdown validation unavailable" in caplog.text
+
+    def test_non_strict_records_unavailable_validator_in_json(self, tmp_path: Path, monkeypatch, capsys):
+        (tmp_path / "98_symbols_glossary.md").write_text(
+            "<!-- BEGIN: AUTO-API-GLOSSARY -->\n<!-- END: AUTO-API-GLOSSARY -->"
+        )
+        (tmp_path / "99_references.md").write_text(r"\bibliography{references}")
+        monkeypatch.setattr(
+            _preflight,
+            "validate_markdown",
+            lambda *args, **kwargs: {"status": "error", "error": "No module named 'infrastructure'"},
+        )
+        monkeypatch.setattr(_preflight, "verify_output_integrity", lambda *args, **kwargs: None)
+        monkeypatch.setattr(_preflight, "analyze_document_quality", lambda *args, **kwargs: {})
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["_manuscript_preflight.py", "--manuscript-dir", str(tmp_path), "--json"],
+        )
+
+        _preflight.main()
+
+        payload = json.loads(capsys.readouterr().out)
+        assert any("Markdown validation unavailable" in message for message in payload["validation_messages"])
+        assert any("Markdown validation unavailable" in message for message in payload["validation_errors"])
