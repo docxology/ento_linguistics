@@ -1,6 +1,6 @@
 {
   "corpus_fingerprint": {
-    "analysis_signature": "cccd458da90fbb3f0dea1700401720624f753c3154e9aa3796c004265960147b",
+    "analysis_signature": "f4344a1990184def563e23f43baf122d8fce42f263168f3ca0e6c347338836a5",
     "record_count": 2430,
     "records_sha256": "3a661d88389a4add50147bf919d93b4adeddda5abae702a97b99a5d9c60acc5a",
     "stack_character_budget": null
@@ -19,102 +19,102 @@
       "entropy": {
         "bounded_to_top_terms": 20,
         "domains": {
-          "economics": 1.345286,
-          "kin_and_relatedness": 1.346092,
-          "power_and_labor": 1.031747,
-          "sex_and_reproduction": 1.379373,
-          "unit_of_individuality": 1.301863
+          "economics": 1.345074,
+          "kin_and_relatedness": 1.216032,
+          "power_and_labor": 1.224927,
+          "sex_and_reproduction": 1.448867,
+          "unit_of_individuality": 1.357413
         },
         "n_excluded": 0,
         "n_terms_evaluated": 20,
         "n_valid": 20,
         "terms": {
-          "ant": 1.413708,
-          "distribution": 1.345286,
-          "division": 1.206097,
-          "egg": 1.308234,
-          "evolution": 1.144288,
-          "family": 1.346092,
-          "female": 1.600099,
-          "group": 1.319411,
-          "individual": 1.363129,
-          "kind": 1.254185,
-          "kinds": 1.627201,
-          "larva": 1.18726,
-          "larvae": 1.071926,
-          "making": 0.977402,
-          "male": 1.729347,
-          "nest": 1.032707,
-          "power": 0.857398,
-          "selection": 2.032399,
-          "skin": 1.598832,
-          "society": 1.380361
+          "ant": 1.210964,
+          "distribution": 1.345074,
+          "division": 1.311717,
+          "egg": 1.465495,
+          "evolution": 1.312974,
+          "family": 1.216032,
+          "female": 1.747813,
+          "group": 1.385614,
+          "individual": 1.463142,
+          "kind": 0.965369,
+          "kinds": 1.031504,
+          "larva": 1.070151,
+          "larvae": 1.392194,
+          "making": 0.97982,
+          "male": 1.56868,
+          "nest": 1.102704,
+          "power": 1.138138,
+          "selection": 2.036145,
+          "skin": 1.190409,
+          "society": 1.624639
         }
       },
       "extraction": {
         "domains": {
           "behavior_and_identity": {
             "bridging_term_count": 65,
-            "term_count": 170,
-            "total_frequency": 46134
+            "term_count": 171,
+            "total_frequency": 46386
           },
           "economics": {
             "bridging_term_count": 1,
-            "term_count": 119,
-            "total_frequency": 105592
+            "term_count": 114,
+            "total_frequency": 106693
           },
           "kin_and_relatedness": {
             "bridging_term_count": 5,
-            "term_count": 111,
-            "total_frequency": 56242
+            "term_count": 109,
+            "total_frequency": 56423
           },
           "power_and_labor": {
-            "bridging_term_count": 131,
+            "bridging_term_count": 129,
             "term_count": 376,
-            "total_frequency": 150506
+            "total_frequency": 151280
           },
           "sex_and_reproduction": {
-            "bridging_term_count": 80,
-            "term_count": 627,
-            "total_frequency": 366354
+            "bridging_term_count": 78,
+            "term_count": 602,
+            "total_frequency": 370353
           },
           "unit_of_individuality": {
             "bridging_term_count": 16,
-            "term_count": 465,
-            "total_frequency": 268537
+            "term_count": 461,
+            "total_frequency": 269577
           }
         },
         "min_frequency": 2,
-        "n_terms": 136865
+        "n_terms": 136200
       },
       "framing": {
         "behavior_and_identity": {
-          "n_contexts": 46134,
-          "proportion": 0.005571
+          "n_contexts": 46386,
+          "proportion": 0.005562
         },
         "economics": {
-          "n_contexts": 105592,
-          "proportion": 0.093236
+          "n_contexts": 106693,
+          "proportion": 0.092574
         },
         "kin_and_relatedness": {
-          "n_contexts": 56242,
-          "proportion": 0.005992
+          "n_contexts": 56423,
+          "proportion": 0.006026
         },
         "overall": {
-          "n_contexts": 965391,
-          "proportion": 0.014871
+          "n_contexts": 972565,
+          "proportion": 0.014807
         },
         "power_and_labor": {
-          "n_contexts": 150506,
-          "proportion": 0.007176
+          "n_contexts": 151280,
+          "proportion": 0.007166
         },
         "sex_and_reproduction": {
-          "n_contexts": 366354,
-          "proportion": 0.004354
+          "n_contexts": 370353,
+          "proportion": 0.004315
         },
         "unit_of_individuality": {
-          "n_contexts": 268537,
-          "proportion": 0.005444
+          "n_contexts": 269577,
+          "proportion": 0.005431
         }
       },
       "stack_coverage": {
@@ -286,102 +286,102 @@
       "entropy": {
         "bounded_to_top_terms": 20,
         "domains": {
-          "economics": 1.373187,
-          "kin_and_relatedness": 0.994626,
-          "power_and_labor": 1.01407,
-          "sex_and_reproduction": 1.217852,
-          "unit_of_individuality": 1.166071
+          "economics": 0.970674,
+          "kin_and_relatedness": 1.282548,
+          "power_and_labor": 1.141146,
+          "sex_and_reproduction": 1.066815,
+          "unit_of_individuality": 1.158838
         },
         "n_excluded": 0,
         "n_terms_evaluated": 20,
         "n_valid": 20,
         "terms": {
-          "distribution": 1.373187,
-          "division": 1.061445,
-          "egg": 1.680582,
-          "evolution": 1.455461,
-          "family": 0.994626,
-          "female": 1.056262,
-          "group": 1.004552,
-          "individual": 1.264304,
-          "kind": 0.847611,
-          "kinds": 1.384774,
-          "larva": 0.828368,
-          "larvae": 1.345456,
-          "making": 1.221401,
-          "male": 1.178593,
-          "nest": 1.431746,
-          "power": 0.966696,
-          "selection": 1.161683,
-          "social": 0.994002,
-          "society": 1.135752,
-          "workers": 1.03935
+          "distribution": 0.970674,
+          "division": 0.973468,
+          "egg": 1.216792,
+          "evolution": 1.395507,
+          "family": 1.282548,
+          "female": 0.966774,
+          "group": 0.766578,
+          "individual": 1.425703,
+          "kind": 0.81227,
+          "kinds": 1.430248,
+          "larva": 1.160952,
+          "larvae": 1.398731,
+          "making": 0.943022,
+          "male": 0.590828,
+          "nest": 1.330968,
+          "power": 1.308823,
+          "selection": 1.282321,
+          "social": 0.989323,
+          "society": 1.281616,
+          "workers": 1.378828
         }
       },
       "extraction": {
         "domains": {
           "behavior_and_identity": {
             "bridging_term_count": 75,
-            "term_count": 214,
-            "total_frequency": 73201
+            "term_count": 213,
+            "total_frequency": 73399
           },
           "economics": {
             "bridging_term_count": 2,
             "term_count": 183,
-            "total_frequency": 157167
+            "total_frequency": 157715
           },
           "kin_and_relatedness": {
             "bridging_term_count": 4,
             "term_count": 156,
-            "total_frequency": 83807
+            "total_frequency": 83986
           },
           "power_and_labor": {
             "bridging_term_count": 127,
-            "term_count": 499,
-            "total_frequency": 199775
+            "term_count": 500,
+            "total_frequency": 200347
           },
           "sex_and_reproduction": {
             "bridging_term_count": 63,
-            "term_count": 713,
-            "total_frequency": 287081
+            "term_count": 703,
+            "total_frequency": 290092
           },
           "unit_of_individuality": {
             "bridging_term_count": 20,
-            "term_count": 630,
-            "total_frequency": 286228
+            "term_count": 626,
+            "total_frequency": 286916
           }
         },
         "min_frequency": 2,
-        "n_terms": 156267
+        "n_terms": 154982
       },
       "framing": {
         "behavior_and_identity": {
-          "n_contexts": 73201,
-          "proportion": 0.006407
+          "n_contexts": 73399,
+          "proportion": 0.00639
         },
         "economics": {
-          "n_contexts": 157167,
-          "proportion": 0.114687
+          "n_contexts": 157715,
+          "proportion": 0.114783
         },
         "kin_and_relatedness": {
-          "n_contexts": 83807,
-          "proportion": 0.007279
+          "n_contexts": 83986,
+          "proportion": 0.007275
         },
         "overall": {
-          "n_contexts": 1054854,
-          "proportion": 0.022449
+          "n_contexts": 1059920,
+          "proportion": 0.02244
         },
         "power_and_labor": {
-          "n_contexts": 199775,
-          "proportion": 0.007989
+          "n_contexts": 200347,
+          "proportion": 0.007981
         },
         "sex_and_reproduction": {
-          "n_contexts": 287081,
-          "proportion": 0.004504
+          "n_contexts": 290092,
+          "proportion": 0.004492
         },
         "unit_of_individuality": {
-          "n_contexts": 286228,
-          "proportion": 0.006799
+          "n_contexts": 286916,
+          "proportion": 0.006831
         }
       },
       "stack_coverage": {
@@ -553,37 +553,37 @@
       "entropy": {
         "bounded_to_top_terms": 20,
         "domains": {
-          "behavior_and_identity": 1.349225,
-          "economics": 0.792606,
-          "kin_and_relatedness": 1.028121,
-          "power_and_labor": 1.422507,
-          "sex_and_reproduction": 1.245498,
-          "unit_of_individuality": 1.303005
+          "behavior_and_identity": 1.354029,
+          "economics": 0.805784,
+          "kin_and_relatedness": 1.076353,
+          "power_and_labor": 1.409347,
+          "sex_and_reproduction": 1.278344,
+          "unit_of_individuality": 1.247377
         },
         "n_excluded": 0,
         "n_terms_evaluated": 20,
         "n_valid": 20,
         "terms": {
-          "ant": 1.248413,
-          "behavior": 1.349225,
-          "control": 1.506945,
-          "distribution": 0.792606,
-          "division": 1.8809,
+          "ant": 1.330806,
+          "behavior": 1.354029,
+          "control": 1.392534,
+          "distribution": 0.805784,
+          "division": 1.883461,
           "egg": 1.602775,
-          "evolution": 0.942062,
-          "family": 1.028121,
-          "female": 1.273897,
-          "group": 1.227034,
-          "host": 1.422529,
-          "individual": 1.16947,
-          "larva": 1.013233,
-          "larvae": 1.278542,
-          "major": 0.879654,
-          "male": 1.330657,
-          "nest": 1.567101,
-          "organisms": 1.079662,
+          "evolution": 1.166725,
+          "family": 1.076353,
+          "female": 1.546977,
+          "group": 1.087811,
+          "host": 1.321782,
+          "individual": 1.088372,
+          "larva": 1.035945,
+          "larvae": 1.076087,
+          "major": 1.039612,
+          "male": 1.434394,
+          "nest": 1.48252,
+          "organisms": 1.073765,
           "reproduction": 0.973887,
-          "workers": 1.441556
+          "workers": 1.443579
         }
       },
       "extraction": {
@@ -591,65 +591,65 @@
           "behavior_and_identity": {
             "bridging_term_count": 9,
             "term_count": 47,
-            "total_frequency": 15657
+            "total_frequency": 15658
           },
           "economics": {
             "bridging_term_count": 0,
             "term_count": 29,
-            "total_frequency": 14928
+            "total_frequency": 14933
           },
           "kin_and_relatedness": {
             "bridging_term_count": 1,
             "term_count": 34,
-            "total_frequency": 7985
+            "total_frequency": 7987
           },
           "power_and_labor": {
             "bridging_term_count": 13,
             "term_count": 162,
-            "total_frequency": 59560
+            "total_frequency": 59564
           },
           "sex_and_reproduction": {
             "bridging_term_count": 6,
             "term_count": 110,
-            "total_frequency": 41437
+            "total_frequency": 41450
           },
           "unit_of_individuality": {
             "bridging_term_count": 1,
-            "term_count": 102,
-            "total_frequency": 26453
+            "term_count": 103,
+            "total_frequency": 26468
           }
         },
         "min_frequency": 2,
-        "n_terms": 31158
+        "n_terms": 31185
       },
       "framing": {
         "behavior_and_identity": {
-          "n_contexts": 15657,
+          "n_contexts": 15658,
           "proportion": 0.003002
         },
         "economics": {
-          "n_contexts": 14928,
-          "proportion": 0.052452
+          "n_contexts": 14933,
+          "proportion": 0.052434
         },
         "kin_and_relatedness": {
-          "n_contexts": 7985,
-          "proportion": 0.005385
+          "n_contexts": 7987,
+          "proportion": 0.005509
         },
         "overall": {
-          "n_contexts": 161628,
-          "proportion": 0.007307
+          "n_contexts": 161668,
+          "proportion": 0.007311
         },
         "power_and_labor": {
-          "n_contexts": 59560,
+          "n_contexts": 59564,
           "proportion": 0.001964
         },
         "sex_and_reproduction": {
-          "n_contexts": 41437,
+          "n_contexts": 41450,
           "proportion": 0.001858
         },
         "unit_of_individuality": {
-          "n_contexts": 26453,
-          "proportion": 0.00499
+          "n_contexts": 26468,
+          "proportion": 0.004987
         }
       },
       "stack_coverage": {
@@ -809,11 +809,11 @@
       "tokens": 15759454
     }
   },
-  "generated": "2026-10-09T22:26:29+00:00",
+  "generated": "2026-12-24T05:56:34+00:00",
   "layer": "bhl_historical",
   "skipped": [],
   "source": {
-    "data_dir": "/Volumes/GitVault/Local/worktrees/ento-v1.3.1/ento_linguistics/data/bhl",
+    "data_dir": "/Volumes/GitVault/Username/docxology/Public/ento_linguistics/data/bhl",
     "documents": 2430,
     "harvester": "src/data/bhl_corpus.py",
     "matching": "deterministic token-window matching over normalized (NFC, lowercased, hyphen-break-joined) OCR text; frequencies per 10k era tokens, 4 decimals",

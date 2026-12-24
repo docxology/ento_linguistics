@@ -55984,32 +55984,32 @@
     "behavior_and_identity": {
       "term_count": 97,
       "bridging_term_count": 39,
-      "total_frequency": 160897
+      "total_frequency": 161335
     },
     "economics": {
       "term_count": 35,
       "bridging_term_count": 1,
-      "total_frequency": 95006
+      "total_frequency": 95245
     },
     "kin_and_relatedness": {
       "term_count": 24,
       "bridging_term_count": 1,
-      "total_frequency": 41240
+      "total_frequency": 41596
     },
     "power_and_labor": {
       "term_count": 119,
       "bridging_term_count": 58,
-      "total_frequency": 171764
+      "total_frequency": 173124
     },
     "sex_and_reproduction": {
       "term_count": 86,
       "bridging_term_count": 24,
-      "total_frequency": 98267
+      "total_frequency": 98780
     },
     "unit_of_individuality": {
-      "term_count": 243,
+      "term_count": 244,
       "bridging_term_count": 5,
-      "total_frequency": 353269
+      "total_frequency": 354778
     }
   },
   "interpretation": {
@@ -56022,121 +56022,121 @@
     "behavior_and_identity": {
       "n_terms": 96,
       "bridging_count": 39,
-      "entropy_mean": 1.970019400623361,
-      "entropy_sd": 0.22481346676218503,
-      "ambiguity_mean": 1.970019400623361,
-      "cace_mean": 0.42629195059072755
+      "entropy_mean": 1.970603842028643,
+      "entropy_sd": 0.22334455643353324,
+      "ambiguity_mean": 1.970603842028643,
+      "cace_mean": 0.42607636983260144
     },
     "economics": {
       "n_terms": 35,
       "bridging_count": 1,
-      "entropy_mean": 1.7970015600058915,
-      "entropy_sd": 0.29333468669658896,
-      "ambiguity_mean": 1.7970015600058915,
-      "cace_mean": 0.44008509656262207
+      "entropy_mean": 1.7925457772567706,
+      "entropy_sd": 0.3007970251642628,
+      "ambiguity_mean": 1.7925457772567706,
+      "cace_mean": 0.4404965741796413
     },
     "kin_and_relatedness": {
       "n_terms": 24,
       "bridging_count": 1,
-      "entropy_mean": 1.9878135410927202,
-      "entropy_sd": 0.2396369736994583,
-      "ambiguity_mean": 1.9878135410927202,
-      "cace_mean": 0.4279117289026873
+      "entropy_mean": 1.9908884169538055,
+      "entropy_sd": 0.24343305910624502,
+      "ambiguity_mean": 1.9908884169538055,
+      "cace_mean": 0.42768512634889316
     },
     "power_and_labor": {
       "n_terms": 118,
       "bridging_count": 58,
-      "entropy_mean": 2.0101825568862886,
-      "entropy_sd": 0.2254605557518708,
-      "ambiguity_mean": 2.0101825568862886,
-      "cace_mean": 0.3875747982516908
+      "entropy_mean": 2.016976618346908,
+      "entropy_sd": 0.2201264195956552,
+      "ambiguity_mean": 2.016976618346908,
+      "cace_mean": 0.3869082330599614
     },
     "sex_and_reproduction": {
       "n_terms": 86,
       "bridging_count": 24,
-      "entropy_mean": 2.0380500311285648,
-      "entropy_sd": 0.20203052605791247,
-      "ambiguity_mean": 2.0380500311285648,
-      "cace_mean": 0.41282958243073226
+      "entropy_mean": 2.032074820677282,
+      "entropy_sd": 0.20017286572413467,
+      "ambiguity_mean": 2.032074820677282,
+      "cace_mean": 0.41367923086713093
     },
     "unit_of_individuality": {
-      "n_terms": 241,
+      "n_terms": 242,
       "bridging_count": 5,
-      "entropy_mean": 2.027435880752025,
-      "entropy_sd": 0.20325896332312562,
-      "ambiguity_mean": 2.027435880752025,
-      "cace_mean": 0.44019171121881057
+      "entropy_mean": 2.0250177228637822,
+      "entropy_sd": 0.20727020102314114,
+      "ambiguity_mean": 2.0250177228637822,
+      "cace_mean": 0.44044745677670105
     }
   },
   "cace": {
     "behavior_and_identity": {
-      "mean": 0.42629195059072755,
-      "min": 0.29436139770810643,
+      "mean": 0.42607636983260144,
+      "min": 0.306306753087779,
       "max": 0.6599331216359307,
-      "clarity": 0.42910375123480876,
-      "appropriateness": 0.867,
-      "consistency": 0.09239738446143467,
+      "clarity": 0.4283748711016234,
+      "appropriateness": 0.8670000000000002,
+      "consistency": 0.09226394156211541,
       "evolvability": 0.31666666666666665,
       "n_terms": 50
     },
     "economics": {
-      "mean": 0.44008509656262207,
+      "mean": 0.4404965741796413,
       "min": 0.38780390362991374,
-      "max": 0.489060851219656,
-      "clarity": 0.45873446987774347,
+      "max": 0.4908871998575973,
+      "clarity": 0.46007657311543054,
       "appropriateness": 1.0,
-      "consistency": 0.06351067827750687,
+      "consistency": 0.06381448550789659,
       "evolvability": 0.23809523809523805,
       "n_terms": 35
     },
     "kin_and_relatedness": {
-      "mean": 0.4279117289026873,
-      "min": 0.2670985118339942,
-      "max": 0.48826625813370544,
-      "clarity": 0.40126098159857815,
+      "mean": 0.42768512634889316,
+      "min": 0.26846157116517344,
+      "max": 0.48349906723539454,
+      "clarity": 0.4003348141705405,
       "appropriateness": 0.9791666666666666,
-      "consistency": 0.08121926734550451,
+      "consistency": 0.0812390245583652,
       "evolvability": 0.25,
       "n_terms": 24
     },
     "power_and_labor": {
-      "mean": 0.3875747982516908,
-      "min": 0.25239735800619484,
-      "max": 0.5365135937784097,
-      "clarity": 0.4154406046942627,
+      "mean": 0.3869082330599614,
+      "min": 0.25199154679095953,
+      "max": 0.540634938343287,
+      "clarity": 0.4124847477711419,
       "appropriateness": 0.7180000000000001,
-      "consistency": 0.08685858831250055,
+      "consistency": 0.08714818446870388,
       "evolvability": 0.3299999999999999,
       "n_terms": 50
     },
     "sex_and_reproduction": {
-      "mean": 0.41282958243073226,
-      "min": 0.3245572604058569,
-      "max": 0.5022243667435169,
-      "clarity": 0.39910055784787496,
+      "mean": 0.41367923086713093,
+      "min": 0.3263905140272728,
+      "max": 0.5024831726641974,
+      "clarity": 0.40193436463352555,
       "appropriateness": 0.8430000000000001,
-      "consistency": 0.09255110520838768,
+      "consistency": 0.09311589216833159,
       "evolvability": 0.3166666666666667,
       "n_terms": 50
     },
     "unit_of_individuality": {
-      "mean": 0.44019171121881057,
+      "mean": 0.44044745677670105,
       "min": 0.3922876085282833,
-      "max": 0.5257738560593548,
-      "clarity": 0.4185762198460484,
+      "max": 0.5331493215306726,
+      "clarity": 0.42064565134135207,
       "appropriateness": 1.0,
-      "consistency": 0.08552395836252727,
+      "consistency": 0.0844775090987857,
       "evolvability": 0.25666666666666665,
       "n_terms": 50
     }
   },
   "cace_terms": {
     "queen": {
-      "clarity": 0.5025969663356055,
+      "clarity": 0.5270055870518167,
       "appropriateness": 0.45,
-      "consistency": 0.06111467567740265,
+      "consistency": 0.06156917742114674,
       "evolvability": 0.5,
-      "aggregate": 0.37842791050325203,
+      "aggregate": 0.3846436911182408,
       "in_corpus": true
     },
     "primary reproductive": {
@@ -56148,11 +56148,11 @@
       "in_corpus": false
     },
     "worker": {
-      "clarity": 0.5058337751762377,
+      "clarity": 0.5923558425867326,
       "appropriateness": 0.45,
       "consistency": 0.11100318939773059,
       "evolvability": 0.5,
-      "aggregate": 0.3917092411434921,
+      "aggregate": 0.4133397579961158,
       "in_corpus": true
     },
     "non-reproductive helper": {
@@ -56164,11 +56164,11 @@
       "in_corpus": false
     },
     "slave": {
-      "clarity": 0.34977551538744966,
+      "clarity": 0.3246050007782756,
       "appropriateness": 0.5,
       "consistency": 0.06342179041528934,
       "evolvability": 0.16666666666666666,
-      "aggregate": 0.2699659931173514,
+      "aggregate": 0.2636733644650579,
       "in_corpus": true
     },
     "host worker": {
@@ -56180,11 +56180,11 @@
       "in_corpus": false
     },
     "caste": {
-      "clarity": 0.4542299659055694,
+      "clarity": 0.4194941978623701,
       "appropriateness": 1.0,
-      "consistency": 0.03669796092981145,
+      "consistency": 0.037452368401980636,
       "evolvability": 0.5,
-      "aggregate": 0.49773198170884525,
+      "aggregate": 0.4892366415660877,
       "in_corpus": true
     },
     "task group": {
@@ -56196,11 +56196,11 @@
       "in_corpus": false
     },
     "soldier": {
-      "clarity": 0.4103764263770229,
+      "clarity": 0.4112982268221841,
       "appropriateness": 0.5,
       "consistency": 0.10932056676874126,
       "evolvability": 0.3333333333333333,
-      "aggregate": 0.3382575816197744,
+      "aggregate": 0.3384880317310647,
       "in_corpus": true
     },
     "major worker": {
@@ -56212,27 +56212,27 @@
       "in_corpus": false
     },
     "colony": {
-      "clarity": 0.47887342566354285,
+      "clarity": 0.4680582317054339,
       "appropriateness": 1.0,
       "consistency": 0.0698554896032293,
       "evolvability": 0.3333333333333333,
-      "aggregate": 0.4705155621500263,
+      "aggregate": 0.46781176366049915,
       "in_corpus": true
     },
     "haplodiploidy": {
-      "clarity": 0.33945792261533336,
+      "clarity": 0.39057068033064024,
       "appropriateness": 1.0,
       "consistency": 0.05696942091601647,
       "evolvability": 0.16666666666666666,
-      "aggregate": 0.39077350254950416,
+      "aggregate": 0.40355169197833085,
       "in_corpus": true
     },
     "trophallaxis": {
-      "clarity": 0.4594457962454538,
+      "clarity": 0.4643789464463256,
       "appropriateness": 1.0,
       "consistency": 0.02934193172292285,
       "evolvability": 0.3333333333333333,
-      "aggregate": 0.45553026532542745,
+      "aggregate": 0.45676355287564546,
       "in_corpus": true
     }
   },
@@ -56241,11 +56241,11 @@
       "domain_a": "behavior_and_identity",
       "domain_b": "economics",
       "metric": "semantic_entropy",
-      "t": 3.166836354250504,
-      "df": 49.311955792772835,
-      "p": 0.002643537110464921,
-      "p_bh": 0.009913264164243454,
-      "cohens_d": 0.7028208632772601,
+      "t": 3.195584164386895,
+      "df": 48.342783906921305,
+      "p": 0.0024592020245266886,
+      "p_bh": 0.009222007591975083,
+      "cohens_d": 0.7192016694543835,
       "n_a": 96,
       "n_b": 35,
       "significant_bh": true
@@ -56254,11 +56254,11 @@
       "domain_a": "behavior_and_identity",
       "domain_b": "kin_and_relatedness",
       "metric": "semantic_entropy",
-      "t": -0.3293396318939639,
-      "df": 33.83813348620095,
-      "p": 0.7439289273467915,
-      "p_bh": 0.7439289273467915,
-      "cohens_d": -0.07762278757943655,
+      "t": -0.3710394188926945,
+      "df": 33.34140540624022,
+      "p": 0.7129554290116255,
+      "p_bh": 0.781224987156013,
+      "cohens_d": -0.08863424574838617,
       "n_a": 96,
       "n_b": 24,
       "significant_bh": false
@@ -56267,11 +56267,11 @@
       "domain_a": "behavior_and_identity",
       "domain_b": "power_and_labor",
       "metric": "semantic_entropy",
-      "t": -1.2981186673789467,
-      "df": 203.4629291789902,
-      "p": 0.19571613636936547,
-      "p_bh": 0.36696775569256024,
-      "cohens_d": -0.17773574072027828,
+      "t": -1.5204160949827532,
+      "df": 202.0327530767819,
+      "p": 0.12996990335376363,
+      "p_bh": 0.2436935687883068,
+      "cohens_d": -0.2085464348241118,
       "n_a": 96,
       "n_b": 118,
       "significant_bh": false
@@ -56280,11 +56280,11 @@
       "domain_a": "behavior_and_identity",
       "domain_b": "sex_and_reproduction",
       "metric": "semantic_entropy",
-      "t": -2.150158520918681,
-      "df": 179.99746066985452,
-      "p": 0.032877037682962434,
-      "p_bh": 0.0704507950349195,
-      "cohens_d": -0.3160467448936142,
+      "t": -1.9580984743990597,
+      "df": 179.9997910929075,
+      "p": 0.051764005752961514,
+      "p_bh": 0.11092286947063182,
+      "cohens_d": -0.28777413889997366,
       "n_a": 96,
       "n_b": 86,
       "significant_bh": false
@@ -56293,24 +56293,24 @@
       "domain_a": "behavior_and_identity",
       "domain_b": "unit_of_individuality",
       "metric": "semantic_entropy",
-      "t": -2.1734046629066737,
-      "df": 160.215967600968,
-      "p": 0.031218234210194436,
-      "p_bh": 0.0704507950349195,
-      "cohens_d": -0.2733241187596409,
+      "t": -2.0608702731920077,
+      "df": 163.4799147652465,
+      "p": 0.040899454506761454,
+      "p_bh": 0.10224863626690363,
+      "cohens_d": -0.2561699843125045,
       "n_a": 96,
-      "n_b": 241,
+      "n_b": 242,
       "significant_bh": false
     },
     {
       "domain_a": "economics",
       "domain_b": "kin_and_relatedness",
       "metric": "semantic_entropy",
-      "t": -2.7395670265830803,
-      "df": 55.15534333607484,
-      "p": 0.008271023811624402,
-      "p_bh": 0.024813071434873206,
-      "cohens_d": -0.6898555910144085,
+      "t": -2.78989078091986,
+      "df": 55.338085320819786,
+      "p": 0.0072184817088398155,
+      "p_bh": 0.021655445126519447,
+      "cohens_d": -0.7013272785452059,
       "n_a": 35,
       "n_b": 24,
       "significant_bh": true
@@ -56319,11 +56319,11 @@
       "domain_a": "economics",
       "domain_b": "power_and_labor",
       "metric": "semantic_entropy",
-      "t": -3.9660506893314427,
-      "df": 46.544070644129725,
-      "p": 0.0002503510778037032,
-      "p_bh": 0.001251755389018516,
-      "cohens_d": -0.8750587697829083,
+      "t": -4.1004326055479865,
+      "df": 45.32725220145203,
+      "p": 0.00016899778241450896,
+      "p_bh": 0.0008449889120725448,
+      "cohens_d": -0.927919648291792,
       "n_a": 35,
       "n_b": 118,
       "significant_bh": true
@@ -56332,11 +56332,11 @@
       "domain_a": "economics",
       "domain_b": "sex_and_reproduction",
       "metric": "semantic_entropy",
-      "t": -4.450871937402596,
-      "df": 47.68391029364053,
-      "p": 5.1289014264384036e-05,
-      "p_bh": 0.000459867707220309,
-      "cohens_d": -1.0332572803609168,
+      "t": -4.336455498305784,
+      "df": 46.752770133990175,
+      "p": 7.654825651572401e-05,
+      "p_bh": 0.00057411192386793,
+      "cohens_d": -1.019812067795044,
       "n_a": 35,
       "n_b": 86,
       "significant_bh": true
@@ -56345,24 +56345,24 @@
       "domain_a": "economics",
       "domain_b": "unit_of_individuality",
       "metric": "semantic_entropy",
-      "t": -4.493456575550482,
-      "df": 38.88022087374309,
-      "p": 6.13156942960412e-05,
-      "p_bh": 0.000459867707220309,
-      "cohens_d": -1.0615303782470868,
+      "t": -4.422917429493036,
+      "df": 38.804213989757834,
+      "p": 7.643499558985887e-05,
+      "p_bh": 0.00057411192386793,
+      "cohens_d": -1.0490928097393148,
       "n_a": 35,
-      "n_b": 241,
+      "n_b": 242,
       "significant_bh": true
     },
     {
       "domain_a": "kin_and_relatedness",
       "domain_b": "power_and_labor",
       "metric": "semantic_entropy",
-      "t": -0.4209696486895999,
-      "df": 31.824448510566242,
-      "p": 0.6766067263614264,
-      "p_bh": 0.7251828409332871,
-      "cohens_d": -0.09764739081884613,
+      "t": -0.4861423782048863,
+      "df": 31.11714874101681,
+      "p": 0.6302723876636827,
+      "p_bh": 0.781224987156013,
+      "cohens_d": -0.11577718901952547,
       "n_a": 24,
       "n_b": 118,
       "significant_bh": false
@@ -56371,11 +56371,11 @@
       "domain_a": "kin_and_relatedness",
       "domain_b": "sex_and_reproduction",
       "metric": "semantic_entropy",
-      "t": -0.9381637965084271,
-      "df": 32.68123193666163,
-      "p": 0.3550423819755971,
-      "p_bh": 0.5332858927634911,
-      "cohens_d": -0.23687628680072761,
+      "t": -0.7602289870725554,
+      "df": 32.18886208525453,
+      "p": 0.4526504818533895,
+      "p_bh": 0.7544174697556492,
+      "cohens_d": -0.19463696574595493,
       "n_a": 24,
       "n_b": 86,
       "significant_bh": false
@@ -56384,24 +56384,24 @@
       "domain_a": "kin_and_relatedness",
       "domain_b": "unit_of_individuality",
       "metric": "semantic_entropy",
-      "t": -0.7824677335510092,
-      "df": 26.40074284759584,
-      "p": 0.44090200268451585,
-      "p_bh": 0.6012300036607034,
-      "cohens_d": -0.19114666985661596,
+      "t": -0.6634023438583082,
+      "df": 26.41312069399606,
+      "p": 0.5128218986386843,
+      "p_bh": 0.7692328479580265,
+      "cohens_d": -0.16154468814504025,
       "n_a": 24,
-      "n_b": 241,
+      "n_b": 242,
       "significant_bh": false
     },
     {
       "domain_a": "power_and_labor",
       "domain_b": "sex_and_reproduction",
       "metric": "semantic_entropy",
-      "t": -0.9261455758005721,
-      "df": 193.50963080776745,
-      "p": 0.35552392850899406,
-      "p_bh": 0.5332858927634911,
-      "cohens_d": -0.12858918592940805,
+      "t": -0.5099575215276485,
+      "df": 192.32305295674715,
+      "p": 0.6106659420297614,
+      "p_bh": 0.781224987156013,
+      "cohens_d": -0.07096685813309399,
       "n_a": 118,
       "n_b": 86,
       "significant_bh": false
@@ -56410,36 +56410,36 @@
       "domain_a": "power_and_labor",
       "domain_b": "unit_of_individuality",
       "metric": "semantic_entropy",
-      "t": -0.7030693041442991,
-      "df": 212.2606636730857,
-      "p": 0.482782968745198,
-      "p_bh": 0.6034787109314975,
-      "cohens_d": -0.0816775817664023,
+      "t": -0.3315628886062443,
+      "df": 220.06059256530602,
+      "p": 0.7405348894212931,
+      "p_bh": 0.781224987156013,
+      "cohens_d": -0.03792934061830818,
       "n_a": 118,
-      "n_b": 241,
+      "n_b": 242,
       "significant_bh": false
     },
     {
       "domain_a": "sex_and_reproduction",
       "domain_b": "unit_of_individuality",
       "metric": "semantic_entropy",
-      "t": 0.4175962765540297,
-      "df": 150.53759934404897,
-      "p": 0.6768373182044014,
-      "p_bh": 0.7251828409332871,
-      "cohens_d": 0.05218153607766349,
+      "t": 0.2782084777225535,
+      "df": 154.21675205095227,
+      "p": 0.781224987156013,
+      "p_bh": 0.781224987156013,
+      "cohens_d": 0.03427149818099011,
       "n_a": 86,
-      "n_b": 241,
+      "n_b": 242,
       "significant_bh": false
     }
   ],
   "anova": {
     "metric": "semantic_entropy",
-    "F": 7.740873336248025,
+    "F": 7.75710564829019,
     "df1": 5.0,
-    "df2": 594.0,
-    "p": 4.561378909261839e-07,
-    "eta_squared": 0.06117290905428441
+    "df2": 595.0,
+    "p": 4.3994878334831403e-07,
+    "eta_squared": 0.06119661385937323
   },
   "corrections": {
     "method": "benjamini_hochberg",
@@ -56646,32 +56646,32 @@
   },
   "framing": {
     "behavior_and_identity": {
-      "proportion": 0.007775,
-      "n_contexts": 160897
+      "proportion": 0.007791,
+      "n_contexts": 161335
     },
     "economics": {
-      "proportion": 0.035945,
-      "n_contexts": 95006
+      "proportion": 0.036201,
+      "n_contexts": 95245
     },
     "kin_and_relatedness": {
-      "proportion": 0.008026,
-      "n_contexts": 41240
+      "proportion": 0.00839,
+      "n_contexts": 41596
     },
     "power_and_labor": {
-      "proportion": 0.007103,
-      "n_contexts": 171764
+      "proportion": 0.007128,
+      "n_contexts": 173124
     },
     "sex_and_reproduction": {
-      "proportion": 0.008294,
-      "n_contexts": 98267
+      "proportion": 0.008342,
+      "n_contexts": 98780
     },
     "unit_of_individuality": {
-      "proportion": 0.007363,
-      "n_contexts": 353269
+      "proportion": 0.007348,
+      "n_contexts": 354778
     },
     "overall": {
-      "proportion": 0.010657,
-      "n_contexts": 862003
+      "proportion": 0.010708,
+      "n_contexts": 865928
     }
   },
   "stored_records": 7073,
@@ -56983,7 +56983,7 @@
   ],
   "corpus_fingerprint": {
     "records_sha256": "713595dddd3de29580bc3b5029832dd49f6dc82195335b8c3b4bb33f036ad573",
-    "analysis_signature": "cccd458da90fbb3f0dea1700401720624f753c3154e9aa3796c004265960147b",
+    "analysis_signature": "f4344a1990184def563e23f43baf122d8fce42f263168f3ca0e6c347338836a5",
     "record_count": 6997,
     "provenance_sha256": "81f18c1e307d32585d60331c9fba20b6b60f77fe740672676dc49634d697052b",
     "limit": null
