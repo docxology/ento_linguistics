@@ -1,12 +1,12 @@
 {
-  "total_tokens": 998645,
-  "unique_tokens": 47216,
+  "total_tokens": 998647,
+  "unique_tokens": 47212,
   "total_characters": 10958612,
-  "avg_token_length": 7.208432425937144,
+  "avg_token_length": 7.20841899089468,
   "most_common_tokens": [
     [
       "ant",
-      20494
+      20495
     ],
     [
       "specie",
@@ -85,7 +85,7 @@
       2883
     ]
   ],
-  "type_token_ratio": 0.047280064487380404,
+  "type_token_ratio": 0.04727596437980588,
   "n_documents": 7599,
   "stored_documents": 7609,
   "excluded_unreconciled": 10

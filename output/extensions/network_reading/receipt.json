@@ -2,17 +2,17 @@
   "inputs": {
     "data/corpus/abstracts.json": "58f0a024ebbaf5f8ed27f071163f34ed9e1bc08c5c9623e13f516b1a99f5d35e",
     "data/corpus/provenance.json": "5f8140fd28937285150daf5d6a3e59b4c1b9e7999d90354fa25654c4f25e184e",
-    "output/data/extracted_terms.json": "46370f01c7b8e992081a39917e70680802717e3a54d40749c3e083cc98b7cd95",
+    "output/data/extracted_terms.json": "ec79e1296120deba72464db1088e0bb1bc4b98af7a3bb410181d287055e98922",
     "output/data/concept_map_summary.json": "f7c1b2a254f4756cd4223a23b647af93816ba3b7886e6aa1da9e97a2f0eb3c20",
-    "output/data/analysis_manifest.json": "21edbf6478d87053fdfe3f1101b523d072dcbb35cd15314c59438d8cffbe8e69",
-    "uv.lock": "26659240350361d885870f8ab3b6623072ee39905e3f1d4a63bbc42288df8c41",
-    "research/network_reading/study.py": "3f14732a75398fcaa66266761afe007f2c7c9c0bcc157a54d014debbcd5f5ac3",
-    "research/network_robustness/study.py": "b265b0ad91c7b4abd8f32ca5cc33b3c3ccc226d1a7534f48e4264decfc237041",
-    "research/network_robustness/model.py": "23475586e2fc352a5d0057c2fc542f124f3f7ccc1fc8ff314e38dfc19042493a"
+    "output/data/analysis_manifest.json": "e2e112c736bd09879a1f11a45245a2d6603c6c7b1db55c69108d2b7aa33a7175",
+    "uv.lock": "c1118edaf99c0906f30265968bf7b5dd2cedb1d7da9cc12c3567f6e245995c8d",
+    "research/network_reading/study.py": "d379227a7b4ed020e069cad5043ecae13ba923419fff71cf0103bd10a420d80b",
+    "research/network_robustness/study.py": "604616ffab8713e6ce725255e75de58a5b8c17d1dd200dbe21e931b981c97f0c",
+    "research/network_robustness/model.py": "e64ac047264ca0868b850eb5228c0485872aeabcab9c33541646d2d594b2ab04"
   },
   "outputs": {
     "network_reading.json": "859feaa1e99aae11cde0ffad4a0a6e62be2694359d0137bb0ab611e4dfadef51",
-    "network_reading.png": "c51cc355999d3c0ee0244621b703a20e97aa683f42d302ca279c34a55b471308",
-    "graphical_abstract.png": "2cfe07f49f3d2c31f3594b45483d6fbfba70405fd3e1b346c43cea6b2844c12a"
+    "network_reading.png": "00f55ea4a61500ac20d5fe422d4c40ac6295a0fc791b2521b27d45c310a40909",
+    "graphical_abstract.png": "79c1555ff8f55dbf1261c82785bd4945691aab7e854fa83f8b1cdade59cb24c5"
   }
 }

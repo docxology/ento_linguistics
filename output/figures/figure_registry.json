@@ -6,7 +6,7 @@
     "section": "experimental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "bfcf67a242b06aaca30ff7f5fd1ffae2efc8a6e4f3a31d7b28a5e749dc53fd9e"
+      "sha256": "927134764ec00b48ce186c8f76f706033cc4d2d248c86e5b0f3417203d91a02c"
     }
   },
   "fig:fulltext_analysis": {
@@ -16,7 +16,7 @@
     "section": "supplemental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "a6ff45b8841ee2acc59a9313fa627084fd61f88fc2af1b8e79a8271d69eed742"
+      "sha256": "0e60c12e3fe4ec0d60cfbe73d87b8faa69a02390147d409406ce1fc278fe3a00"
     }
   },
   "fig:layer_comparison": {
@@ -26,7 +26,7 @@
     "section": "supplemental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "caae6d6dde5c702addcfbb36079da23b7fd668eb8e727da01aca304e2492ddfb"
+      "sha256": "3f8cd94498fb5137b43be074af6411030def52ef820f4c4603393565df904b63"
     }
   },
   "fig:discourse_comparison": {
@@ -36,7 +36,7 @@
     "section": "supplemental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "1e79c7a9a7c4ac83117da10743dac0185a59de050e5ab0a8bd2dc845fcf02ac3"
+      "sha256": "8a665b446c5639cd53cddfe65263b91a65ac36c593d95fdb4bb5164e6b46d1ab"
     }
   },
   "fig:arxiv_analysis": {
@@ -46,7 +46,7 @@
     "section": "supplemental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "ec1cbe25bb4a61b1685c64edf053d96eabce77c52620b3b7918bc897b5666eab"
+      "sha256": "233b1e5eac2348c836063008925d1001d8883d9b119e2c6e04ebe98fd92844df"
     }
   },
   "fig:bhl_term_usage": {
@@ -56,7 +56,7 @@
     "section": "supplemental_analysis",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "3d0ff405ac2ff8c10d5d51a5e404e12fa163058f17e9e6d7c6b3933987282460"
+      "sha256": "375c7b4c482cec14a429f3fb204dd2c1d8165a31e5d571564f9bd7d48e8ec083"
     }
   },
   "fig:concept_map": {
@@ -66,7 +66,7 @@
     "section": "introduction",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "cf2171789dfcb92a96735a32d7c8401adde9a06d1ae6599c082f506e96753ebf"
+      "sha256": "2fdd7e5d2d867801a2b33fe6213faf59637f3d13780a85d2d05b5e33fb5ad215"
     }
   },
   "fig:terminology_network": {
@@ -76,7 +76,7 @@
     "section": "experimental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "d374b0e3ed0fd3ef22a16feab16f9e4efc916928ef09c66c17dea45b30b11d30"
+      "sha256": "69f446dc0756048d3bc722bde5eb2f3f55e573896b26a0a0da38afb6118707de"
     }
   },
   "fig:domain_comparison": {
@@ -86,7 +86,7 @@
     "section": "experimental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "eab17162f6689535561d2979308b9a3511a68d4759d2a2874947239a35960f04"
+      "sha256": "31b46d027caf60dcfa1d0a750429caf2885a4843ef17259b7833df4b1b285829"
     }
   },
   "fig:domain_overlap": {
@@ -96,7 +96,7 @@
     "section": "experimental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "10c8bc00e63b15d614603174129a7e0d701d36b2f1f3be4dddef26bece0fae18"
+      "sha256": "9769541a988c8b1ac6a3c1443ccda0d6ab21eabf0ef035febc377b79632d3a6a"
     }
   },
   "fig:anthropomorphic": {
@@ -106,7 +106,7 @@
     "section": "discussion",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "1e1295b84714f2f20cd46c8fce26baa7b3430972df0f6d48bc2d60de5fbb5ee8"
+      "sha256": "08d58eb0c04084960f9cab94f217c00e152bb89d2b28fe800858b39a6c28607d"
     }
   },
   "fig:concept_hierarchy": {
@@ -116,7 +116,7 @@
     "section": "discussion",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "0dc34a5335da8be53c58c923a1b332750b2fc017916ffa7ec0ee74ea6c49e5d8"
+      "sha256": "1a4e04eceb2b9778ba79fdb84d94c318bc382408ceb3d81500ca7a0f98577d59"
     }
   },
   "fig:unit_individuality_patterns": {
@@ -126,7 +126,7 @@
     "section": "experimental_results",
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "6729e4e3709d273caf8e651eaa8cc3058133517c022bcbcda22d2b94fef09050"
+      "sha256": "ea15324fb14b08335945ebf6d175a3f04e4f79edce35a1274bc58d5f017405e9"
     }
   },
   "fig:power_labor_frequencies": {
@@ -136,7 +136,7 @@
     "section": null,
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "a25dfddf4ccac067b21b2104f11dd844abf64907011f95b1e7db5b6a1d01d754"
+      "sha256": "15f24fe27ad313a6fa5bb1e54a60d3387368557c2cff389ad6d67d0a039380f5"
     }
   },
   "fig:power_labor_ambiguities": {
@@ -146,7 +146,7 @@
     "section": null,
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "47a3e2e3a0ee980e1ff57d8b7523d57f5521e8ec0a19e78ede2a4f731b7b1cb4"
+      "sha256": "f572572810b40204bdf513f147ac56cab79c667a0729dd0c393af0eba951acf9"
     }
   },
   "fig:domain_overview_grid": {
@@ -156,7 +156,7 @@
     "section": null,
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "1669658ca2bd241f722fba4e8115fa6ba74de76af4e0fc3bb63a53ce7f980b23"
+      "sha256": "670c820a7fd54bd3b14b7c6eb4b2ee9af1effe6031da3694f288ee1afa6e7f54"
     }
   },
   "fig:domain_patterns_grid": {
@@ -166,7 +166,7 @@
     "section": null,
     "generated_by": "src/visualization/manuscript_figures.py",
     "metadata": {
-      "sha256": "50f6ad8a067ecca4c31269158ea19737942bfde88824e03fcf9155e4ab60a52e"
+      "sha256": "1204c55d7b709cc9135032057992f52bc2638340c166986d6bc4518ba9426b28"
     }
   }
 }

@@ -6091,6 +6091,13 @@
     "confidence": 0.4,
     "n_contexts": 1
   },
+  "2c-oxidation": {
+    "lemma": "2c-oxidation",
+    "domains": [],
+    "frequency": 1,
+    "confidence": 0.4,
+    "n_contexts": 1
+  },
   "2d-based": {
     "lemma": "2d-based",
     "domains": [],
@@ -18810,13 +18817,6 @@
   },
   "c-means": {
     "lemma": "c-means",
-    "domains": [],
-    "frequency": 1,
-    "confidence": 0.4,
-    "n_contexts": 1
-  },
-  "c-oxidation": {
-    "lemma": "c-oxidation",
     "domains": [],
     "frequency": 1,
     "confidence": 0.4,
@@ -45804,9 +45804,9 @@
   "macro-": {
     "lemma": "macro-",
     "domains": [],
-    "frequency": 7,
+    "frequency": 8,
     "confidence": 0.5,
-    "n_contexts": 7
+    "n_contexts": 8
   },
   "macro-evolution": {
     "lemma": "macro-evolution",
@@ -45831,13 +45831,6 @@
   },
   "macro-invertebrates": {
     "lemma": "macro-invertebrates",
-    "domains": [],
-    "frequency": 1,
-    "confidence": 0.4,
-    "n_contexts": 1
-  },
-  "macro-leptomyrmex": {
-    "lemma": "macro-leptomyrmex",
     "domains": [],
     "frequency": 1,
     "confidence": 0.4,
@@ -47667,9 +47660,9 @@
   "micro-": {
     "lemma": "micro-",
     "domains": [],
-    "frequency": 6,
+    "frequency": 7,
     "confidence": 0.5,
-    "n_contexts": 6
+    "n_contexts": 7
   },
   "micro-allopatric": {
     "lemma": "micro-allopatric",
@@ -47782,13 +47775,6 @@
     "frequency": 2,
     "confidence": 0.4,
     "n_contexts": 2
-  },
-  "micro-leptomyrmex": {
-    "lemma": "micro-leptomyrmex",
-    "domains": [],
-    "frequency": 1,
-    "confidence": 0.4,
-    "n_contexts": 1
   },
   "micro-minerals": {
     "lemma": "micro-minerals",
