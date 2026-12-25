@@ -141,7 +141,9 @@ def main() -> None:
             validation_errors.append(f"Markdown validation unavailable: {error}")
         markdown_issues = markdown_result.get("issues") or []
         if markdown_issues:
-            validation_messages.append(f"Markdown validation issues: {len(markdown_issues)}")
+            message = f"Markdown validation issues: {len(markdown_issues)}"
+            validation_messages.append(message)
+            validation_errors.append(message)
     except Exception as exc:
         validation_messages.append(f"Markdown validation skipped: {exc}")
 
@@ -154,8 +156,11 @@ def main() -> None:
                 error = pdf_report.get("error", "unknown error")
                 validation_messages.append(f"PDF validation unavailable: {error}")
                 validation_errors.append(f"PDF validation unavailable: {error}")
-            if pdf_report.get("issues", {}).get("total_issues", 0) > 0:
-                validation_messages.append("PDF validation found issues")
+            pdf_issues = pdf_report.get("issues", {}).get("total_issues", 0)
+            if pdf_issues > 0:
+                message = f"PDF validation found issues: {pdf_issues}"
+                validation_messages.append(message)
+                validation_errors.append(message)
     except Exception as exc:
         validation_messages.append(f"PDF validation skipped: {exc}")
 

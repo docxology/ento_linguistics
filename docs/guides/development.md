@@ -8,8 +8,10 @@ Work from the repository root. Preserve unrelated local changes and inspect loca
 
 ~~~bash
 uv sync --frozen --extra dev
-uv run python -m nltk.downloader -d .venv/nltk_data stopwords punkt_tab wordnet omw-1.4
+uv run python scripts/_setup_nltk.py
 ~~~
+
+`scripts/_setup_nltk.py` downloads the pinned NLTK archives, verifies their SHA-256 digests and checks the resulting fingerprints against the committed pins. Re-run `uv run python scripts/_setup_nltk.py --check` to verify an existing installation without downloading.
 
 The selected English tokenizer, stopword and WordNet bytes enter cache signatures and the schema-2 receipt. NLTK's actual search order applies. Resource custody identifies installed bytes; it does not vendor downloads.
 

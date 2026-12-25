@@ -333,3 +333,90 @@ class TestStrictValidation:
         payload = json.loads(capsys.readouterr().out)
         assert any("Markdown validation unavailable" in message for message in payload["validation_messages"])
         assert any("Markdown validation unavailable" in message for message in payload["validation_errors"])
+
+    def test_strict_exits_nonzero_when_markdown_issues_found(self, tmp_path: Path, monkeypatch, caplog):
+        (tmp_path / "98_symbols_glossary.md").write_text(
+            "<!-- BEGIN: AUTO-API-GLOSSARY -->\n<!-- END: AUTO-API-GLOSSARY -->"
+        )
+        (tmp_path / "99_references.md").write_text(r"\bibliography{references}")
+        monkeypatch.setattr(
+            _preflight,
+            "validate_markdown",
+            lambda *args, **kwargs: {"status": "issues_found", "issues": [{"message": "bad markdown"}]},
+        )
+        monkeypatch.setattr(
+            _preflight, "validate_pdf_rendering", lambda *args, **kwargs: {"status": "validated", "issues": {}}
+        )
+        monkeypatch.setattr(_preflight, "verify_output_integrity", lambda *args, **kwargs: None)
+        monkeypatch.setattr(_preflight, "analyze_document_quality", lambda *args, **kwargs: {})
+        monkeypatch.setattr(_preflight, "project_root", tmp_path)
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["_manuscript_preflight.py", "--manuscript-dir", str(tmp_path), "--strict"],
+        )
+
+        with caplog.at_level("INFO"), pytest.raises(SystemExit) as excinfo:
+            _preflight.main()
+
+        assert excinfo.value.code == 1
+        assert "Markdown validation issues: 1" in caplog.text
+
+    def test_non_strict_reports_markdown_issues_without_exiting(self, tmp_path: Path, monkeypatch, capsys):
+        (tmp_path / "98_symbols_glossary.md").write_text(
+            "<!-- BEGIN: AUTO-API-GLOSSARY -->\n<!-- END: AUTO-API-GLOSSARY -->"
+        )
+        (tmp_path / "99_references.md").write_text(r"\bibliography{references}")
+        monkeypatch.setattr(
+            _preflight,
+            "validate_markdown",
+            lambda *args, **kwargs: {"status": "issues_found", "issues": [{"message": "bad markdown"}]},
+        )
+        monkeypatch.setattr(
+            _preflight, "validate_pdf_rendering", lambda *args, **kwargs: {"status": "validated", "issues": {}}
+        )
+        monkeypatch.setattr(_preflight, "verify_output_integrity", lambda *args, **kwargs: None)
+        monkeypatch.setattr(_preflight, "analyze_document_quality", lambda *args, **kwargs: {})
+        monkeypatch.setattr(_preflight, "project_root", tmp_path)
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["_manuscript_preflight.py", "--manuscript-dir", str(tmp_path), "--json"],
+        )
+
+        _preflight.main()
+
+        payload = json.loads(capsys.readouterr().out)
+        assert any("Markdown validation issues: 1" in message for message in payload["validation_messages"])
+        assert any("Markdown validation issues: 1" in message for message in payload["validation_errors"])
+
+    def test_strict_exits_nonzero_when_pdf_validation_finds_issues(self, tmp_path: Path, monkeypatch, caplog):
+        (tmp_path / "98_symbols_glossary.md").write_text(
+            "<!-- BEGIN: AUTO-API-GLOSSARY -->\n<!-- END: AUTO-API-GLOSSARY -->"
+        )
+        (tmp_path / "99_references.md").write_text(r"\bibliography{references}")
+        pdf_path = tmp_path / "output" / "pdf" / "ento_linguistics_combined.pdf"
+        pdf_path.parent.mkdir(parents=True)
+        pdf_path.write_bytes(b"%PDF-1.4\n")
+        monkeypatch.setattr(
+            _preflight, "validate_markdown", lambda *args, **kwargs: {"status": "validated", "issues": []}
+        )
+        monkeypatch.setattr(
+            _preflight,
+            "validate_pdf_rendering",
+            lambda *args, **kwargs: {"status": "validated", "issues": {"total_issues": 2}},
+        )
+        monkeypatch.setattr(_preflight, "verify_output_integrity", lambda *args, **kwargs: None)
+        monkeypatch.setattr(_preflight, "analyze_document_quality", lambda *args, **kwargs: {})
+        monkeypatch.setattr(_preflight, "project_root", tmp_path)
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["_manuscript_preflight.py", "--manuscript-dir", str(tmp_path), "--strict"],
+        )
+
+        with caplog.at_level("INFO"), pytest.raises(SystemExit) as excinfo:
+            _preflight.main()
+
+        assert excinfo.value.code == 1
+        assert "PDF validation found issues: 2" in caplog.text
