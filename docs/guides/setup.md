@@ -4,7 +4,7 @@
 
 ## Python environment
 
-Use Python 3.10 or newer and uv. From the repository root:
+Use Python 3.11 or newer and uv. From the repository root:
 
 ~~~bash
 uv sync --frozen --extra dev

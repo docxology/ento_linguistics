@@ -111,6 +111,46 @@ _SANDBOX_FIXTURE_ABSTRACTS = [
 ]
 
 
+def _assert_sandbox_version_metadata(test_root: Path) -> None:
+    """Verify the sandboxed infrastructure package resolves version metadata.
+
+    ``infrastructure._version`` falls back to reading ``pyproject.toml`` next to
+    the package when distribution metadata is unavailable. A sandbox missing
+    that file breaks every integration test, so probe the import here.
+    """
+    probe = """
+import importlib
+
+module = importlib.import_module("infrastructure._version")
+for attribute in ("__version__", "VERSION", "version"):
+    value = getattr(module, attribute, None)
+    if value:
+        print(value)
+        raise SystemExit(0)
+for name in ("get_version", "get_package_version", "read_version"):
+    function = getattr(module, name, None)
+    if callable(function):
+        try:
+            value = function()
+        except TypeError:
+            value = function("infrastructure")
+        if value:
+            print(value)
+            raise SystemExit(0)
+raise SystemExit("infrastructure._version did not resolve version metadata")
+"""
+    env = os.environ.copy()
+    env["PYTHONPATH"] = f"{test_root}:{env.get('PYTHONPATH', '')}"
+    result = run_subprocess(
+        [sys.executable, "-c", probe],
+        cwd=str(test_root),
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    assert result.returncode == 0, f"Sandbox infrastructure could not resolve version metadata:\n{result.stderr}"
+
+
 def _setup_test_project_structure(tmp_path: Path, test_name: str) -> Path:
     """Setup proper test project structure with infrastructure and project directories.
 
@@ -137,6 +177,11 @@ def _setup_test_project_structure(tmp_path: Path, test_name: str) -> Path:
     infrastructure_src = repo_root / "infrastructure"
     if infrastructure_src.exists():
         shutil.copytree(infrastructure_src, test_root / "infrastructure")
+        # infrastructure._version falls back to reading ../pyproject.toml when
+        # distribution metadata is unavailable; the sandbox must supply it.
+        shutil.copy2(project_root / "pyproject.toml", test_root / "pyproject.toml")
+        assert (test_root / "pyproject.toml").exists()
+        _assert_sandbox_version_metadata(test_root)
 
     # Create project structure
     project_test = test_root / "project"
