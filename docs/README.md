@@ -35,3 +35,7 @@ Documentation contains reusable instructions and definitions. Historical review 
 Return to the [repository overview](../README.md).
 
 [v1.3.1 release](reference/release-v1.3.1.md) · [Archived v1.2.1 validation patch](reference/release-v1.2.1.md) · [Complexity scholarship](research/complexity-scholarship.md) · [Network-reading diagnostic](../research/network_reading/README.md).
+
+## API reference
+
+- [API reference](api/README.md) and [generated module index](api/index.md).

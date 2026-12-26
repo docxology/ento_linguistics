@@ -60,7 +60,7 @@ class TestPackageLevelImports:
 
         # Test version
         assert hasattr(pkg, "__version__")
-        assert pkg.__version__ == "1.0.0"
+        assert pkg.__version__ == "1.3.1"
 
         # Test layer designation
         assert hasattr(pkg, "__layer__")

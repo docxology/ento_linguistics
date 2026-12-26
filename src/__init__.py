@@ -36,7 +36,7 @@ loading unnecessary dependencies:
     from visualization.concept_visualization import ConceptVisualizer
 """
 
-__version__ = "1.0.0"
+__version__ = "1.3.1"
 __layer__ = "scientific"
 
 __all__ = [
