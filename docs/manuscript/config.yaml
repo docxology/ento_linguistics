@@ -89,3 +89,21 @@ render:
     slides: false
     docx: false
     epub: false
+
+files:
+  - resolved/01_abstract.md
+  - resolved/02_introduction.md
+  - resolved/03_methods.md
+  - resolved/S01a_text_and_extraction.md
+  - resolved/S01b_analysis_infrastructure.md
+  - resolved/04a_corpus_and_networks.md
+  - resolved/04b_domain_findings.md
+  - resolved/S02_supplemental_results.md
+  - resolved/05_discussion.md
+  - resolved/06_conclusion.md
+  - resolved/07_related_work.md
+  - resolved/S03a_theoretical_extensions.md
+  - resolved/S03b_case_studies.md
+  - resolved/08_acknowledgments.md
+  - resolved/98_symbols_glossary.md
+  - resolved/99_references.md

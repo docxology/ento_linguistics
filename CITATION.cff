@@ -25,3 +25,6 @@ preferred-citation:
     - family-names: Chambers
       given-names: Tucker Cahill
       orcid: https://orcid.org/0009-0008-3793-7872
+
+license: CC-BY-NC-4.0
+repository-code: https://github.com/docxology/ento_linguistics
