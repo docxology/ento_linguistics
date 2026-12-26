@@ -36,3 +36,7 @@ The output is output/pdf/ento_linguistics_combined.pdf. The renderer validates t
 The [portable build guide](../guides/template-render.md) renders the same
 canonical sections and supplements to PDF and HTML with the pinned
 Template. It uses retained results and figures from the reviewed edition.
+
+## Resolved standard-check copies
+
+The `resolved/` directory holds placeholder-free copies of the paper sections produced with `core.manuscript_variables.build_variable_map()` and the retained extension artifacts under `output/extensions/` (plus the NETREAD values from `scripts/_prepare_template_manuscript.py`). `config.yaml` `files:` lists these resolved copies for the docxology public-repository standard check; the root section files remain the canonical placeholder templates.
