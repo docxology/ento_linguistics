@@ -1,4 +1,4 @@
-# Documentation index — compliance-ento_linguistics
+# Documentation index — ento_linguistics
 
 | Document | Purpose |
 | --- | --- |

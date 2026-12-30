@@ -1,4 +1,4 @@
-# Verification — compliance-ento_linguistics
+# Verification — ento_linguistics
 
 Run these checks from a clean checkout:
 

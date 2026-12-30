@@ -1,4 +1,4 @@
-"""Repository-standard sanity tests for compliance-ento_linguistics."""
+"""Repository-standard sanity tests for ento_linguistics."""
 
 from pathlib import Path
 
