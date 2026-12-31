@@ -1,4 +1,4 @@
-# Contributing to compliance-ento_linguistics
+# Contributing to ento_linguistics
 
 1. Read [AGENTS.md](AGENTS.md) and [docs/repository-standard.md](docs/repository-standard.md).
 2. Create a focused branch from `main`.
