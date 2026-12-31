@@ -2,17 +2,66 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TypeAlias
+from typing import BinaryIO, TypeAlias
 
 from core.provenance import analysis_signature, records_sha256
 
 JsonValue: TypeAlias = str | int | float | bool | None | list["JsonValue"] | dict[str, "JsonValue"]
 JsonObject: TypeAlias = dict[str, JsonValue]
 logger = logging.getLogger(__name__)
+
+
+class _ShardSnapshot:
+    """Ordered private copy of one shard scan, indexed by document and era."""
+
+    def __init__(self, data_dir: Path, store: BinaryIO) -> None:
+        from data.bhl_corpus import read_shard, shard_paths
+
+        self._store = store
+        self._rows: list[tuple[JsonValue, int, int, bytes]] = []
+        for path in shard_paths(data_dir):
+            for record in read_shard(path):
+                raw = json.dumps(record, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+                self._rows.append((record.get("era"), store.tell(), len(raw), hashlib.sha256(raw).digest()))
+                store.write(raw)
+
+    def __len__(self) -> int:
+        return len(self._rows)
+
+    def __iter__(self) -> Iterator[JsonObject]:
+        return self.records()
+
+    def records(self, era: str | None = None) -> Iterator[JsonObject]:
+        """Replay stored order, refusing missing or damaged snapshot bytes."""
+        for label, offset, length, digest in self._rows:
+            if era is None or era == label:
+                self._store.seek(offset)
+                raw = self._store.read(length)
+                if hashlib.sha256(raw).digest() != digest:
+                    raise ValueError("BHL snapshot content changed")
+                yield json.loads(raw)
+
+
+@contextmanager
+def _open_snapshot(data_dir: Path) -> Iterator[_ShardSnapshot]:
+    """Keep one corpus revision on private temporary storage for the full build."""
+    with tempfile.TemporaryFile() as store:
+        yield _ShardSnapshot(data_dir, store)
+
+
+def _consume_ordered(rows: list[JsonObject]) -> Iterator[JsonObject]:
+    """Yield a private list in source order, releasing each raw record as it is cleaned."""
+    rows.reverse()
+    while rows:
+        yield rows.pop()
 
 
 def _reject_nonfinite(value: str) -> None:
@@ -49,7 +98,7 @@ def _save_checkpoint(path: Path, fingerprint: str, result: JsonObject) -> None:
 
 def build_artifact(
     data_dir: Path,
-    records: list[JsonObject] | None = None,
+    records: list[JsonObject] | _ShardSnapshot | None = None,
     checkpoint_dir: Path | None = None,
 ) -> JsonObject:
     """Build the era-stratified artifact dict for the BHL corpus.
@@ -77,20 +126,23 @@ def build_artifact(
         OCR_MIN_TERM_FREQUENCY,
         analyze_era_stack,
         analyze_eras,
-        load_corpus_records_for_analysis,
         select_stack_records,
         stack_character_budget,
     )
 
-    signature = analysis_signature()
     if records is None:
-        records = load_corpus_records_for_analysis(data_dir)
+        with _open_snapshot(data_dir) as snapshot:
+            return build_artifact(data_dir, snapshot, checkpoint_dir)
+    signature = analysis_signature()
     vocabulary_source = "analysis.term_extraction.TerminologyExtractor.DOMAIN_SEEDS"
     eras_terms = analyze_eras([])
     eras = eras_terms["eras"]
     skipped: list[dict[str, str]] = []
     for era in ERA_KEYS:
-        era_records = [r for r in records if r.get("era") == era]
+        if isinstance(records, _ShardSnapshot):
+            era_records = list(records.records(era))
+        else:
+            era_records = [r for r in records if r.get("era") == era]
         if not era_records:
             skipped.append(
                 {
@@ -108,7 +160,6 @@ def build_artifact(
             logger.info("Computing historical era %s (%d documents)", era, len(era_records))
             literal = analyze_eras(era_records)
             stack_records = select_stack_records(era_records, budget) if budget is not None else era_records
-            stack = analyze_era_stack(stack_records)
             era_data = literal["eras"][era]
             era_data["stack_coverage"] = {
                 "documents_available": len(era_records),
@@ -120,6 +171,9 @@ def build_artifact(
                 if budget is None
                 else "deterministic dyadic traversal; whole documents; output in shard order",
             }
+            # Both lists are private, even when the caller provided the corpus.
+            del era_records
+            stack = analyze_era_stack(_consume_ordered(stack_records))
             for key in ("extraction", "entropy", "framing"):
                 era_data[key] = stack[key]
             result = {"era": era_data, "terms": literal["terms"], "skipped": stack["skipped"]}
@@ -128,6 +182,7 @@ def build_artifact(
                 logger.info("Saved completed historical era %s", era)
         else:
             logger.info("Resuming verified historical era %s", era)
+            del era_records  # Release the old era before decoding the next one.
         eras[era] = result["era"]
         for term, values in result["terms"].items():
             eras_terms["terms"][term][era] = values[era]

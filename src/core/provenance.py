@@ -4,11 +4,28 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Iterable
+import tempfile
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
 from .nltk_resources import nltk_resource_fingerprints
+
+_BUFFER_BYTES = 1024 * 1024
+
+
+def _framed_record(record: Any) -> Iterator[bytes]:
+    """Prefix the exact canonical UTF-8 byte count without materializing a whole era."""
+    encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    # The length precedes the bytes. Serialize once, spilling large records to
+    # an anonymous temporary file. Each scalar still has to fit in memory.
+    with tempfile.SpooledTemporaryFile(max_size=_BUFFER_BYTES) as payload:
+        for piece in encoder.iterencode(record):
+            payload.write(piece.encode("utf-8"))
+        yield payload.tell().to_bytes(8, "big")
+        payload.seek(0)
+        while chunk := payload.read(_BUFFER_BYTES):
+            yield chunk
 
 
 def records_sha256(records: Iterable[Any]) -> str:
@@ -20,11 +37,8 @@ def records_sha256(records: Iterable[Any]) -> str:
     """
     digest = hashlib.sha256()
     for record in records:
-        payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode(
-            "utf-8"
-        )
-        digest.update(len(payload).to_bytes(8, "big"))
-        digest.update(payload)
+        for chunk in _framed_record(record):
+            digest.update(chunk)
     return digest.hexdigest()
 
 

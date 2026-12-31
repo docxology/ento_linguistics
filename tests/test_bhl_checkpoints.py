@@ -86,3 +86,53 @@ def test_invalid_checkpoint_fails_visibly(tmp_path: Path, contents: str):
     # When a build encounters it, then parsing cannot become a false success.
     with pytest.raises(ValueError):
         build_artifact(tmp_path, _records(), checkpoint_dir=directory)
+
+
+def test_snapshot_preserves_all_ordered_inputs_and_fails_if_damaged(tmp_path: Path) -> None:
+    from core.provenance import records_sha256
+    from data.bhl_corpus import write_shard
+    from pipeline.bhl_artifact import _open_snapshot
+
+    records = [*_records(), {"era": None, "full_text": "é\n🌍"}, *_records()[::-1]]
+    first = tmp_path / "bhl_shard_00001.json"
+    write_shard(tmp_path / "bhl_shard_00002.json", records[4:])
+    write_shard(first, records[:4])
+    with _open_snapshot(tmp_path) as captured:
+        write_shard(first, [])
+        assert len(captured) == len(records)
+        assert list(captured) == records
+        assert records_sha256(captured) == records_sha256(records)
+        for era in ERA_KEYS:
+            assert list(captured.records(era)) == [r for r in records if r["era"] == era]
+        captured._store.seek(1)
+        captured._store.write(b"!")
+        with pytest.raises(ValueError, match="snapshot content changed"):
+            list(captured)
+    assert captured._store.closed
+
+
+def test_shard_and_in_memory_builds_match_across_era_resume(tmp_path: Path) -> None:
+    from data.bhl_corpus import write_shard
+    from visualization.manuscript_figures import ensure_auxiliary_artifacts
+
+    records = _records()
+    data = tmp_path / "data" / "bhl"
+    data.mkdir(parents=True)
+    write_shard(data / "bhl_shard_00002.json", records[1:])
+    write_shard(data / "bhl_shard_00001.json", records[:1])
+    built = build_artifact(data, records)
+    disk = build_artifact(data)
+    first = ensure_auxiliary_artifacts(tmp_path)["bhl_term_usage.png"]
+    destination = data / "era_term_usage.json"
+    stamp = destination.stat().st_mtime_ns
+    second = ensure_auxiliary_artifacts(tmp_path)["bhl_term_usage.png"]
+    assert destination.stat().st_mtime_ns == stamp
+    for actual in (disk, first, second):
+        assert {k: v for k, v in actual.items() if k != "generated"} == {
+            k: v for k, v in built.items() if k != "generated"
+        }
+    assert records == _records()
+    destination.unlink()
+    resumed = ensure_auxiliary_artifacts(tmp_path)["bhl_term_usage.png"]
+    assert resumed["eras"] == built["eras"]
+    assert resumed["corpus_fingerprint"] == built["corpus_fingerprint"]
