@@ -5,18 +5,59 @@ from __future__ import annotations
 import json
 import re
 import tomllib
+from datetime import date
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _matches_locked_version(declared: str, locked: str) -> bool:
+    """Keep CalVer padding in metadata while checking uv's numeric release segments."""
+    if not re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}(?:\.[0-9]+)?", declared):
+        return False
+    try:
+        date.fromisoformat(declared[:10].replace(".", "-"))
+    except ValueError:
+        return False
+    return locked == ".".join(str(int(part)) for part in declared.split("."))
+
+
+@pytest.mark.parametrize(
+    ("declared", "locked"),
+    [
+        ("2027.01.03", "2027.1.3"),
+        ("2028.02.29.2", "2028.2.29.2"),
+        ("2027.12.31", "2027.12.31"),
+    ],
+)
+def test_lock_accepts_normalized_calendar_versions(declared: str, locked: str) -> None:
+    assert _matches_locked_version(declared, locked)
+
+
+@pytest.mark.parametrize(
+    ("declared", "locked"),
+    [
+        ("2027.1.3", "2027.1.3"),
+        ("2027.02.29", "2027.2.29"),
+        ("2027.01.03", "2027.1.4"),
+        ("2027.01.03", "2027.01.03"),
+        ("2027.01.03.2", "2027.1.3"),
+        ("2027.01.03.2", "2027.1.3.3"),
+    ],
+)
+def test_lock_rejects_invalid_dates_or_different_releases(declared: str, locked: str) -> None:
+    assert not _matches_locked_version(declared, locked)
 
 
 def test_lock_matches_editable_project() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     packages = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))["package"]
     editable = [p for p in packages if p["source"].get("editable") == "."]
-    assert [(p["name"], p["version"]) for p in editable] == [(project["name"], project["version"])]
+    assert [p["name"] for p in editable] == [project["name"]]
+    assert _matches_locked_version(project["version"], editable[0]["version"])
 
 
 def test_version_metadata_agrees() -> None:

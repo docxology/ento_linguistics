@@ -7,6 +7,8 @@ exposed through the __init__.py file and that package metadata is correct.
 from __future__ import annotations
 
 import importlib
+import tomllib
+from pathlib import Path
 
 import pytest
 
@@ -62,7 +64,9 @@ class TestPackageLevelImports:
         assert hasattr(pkg, "__version__")
         from core import __version__ as core_version
 
-        assert pkg.__version__ == core_version == "2026.12.31"
+        metadata = Path(__file__).resolve().parents[1] / "pyproject.toml"
+        project = tomllib.loads(metadata.read_text(encoding="utf-8"))["project"]
+        assert pkg.__version__ == core_version == project["version"]
 
         # Test layer designation
         assert hasattr(pkg, "__layer__")
