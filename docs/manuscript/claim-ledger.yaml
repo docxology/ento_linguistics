@@ -7,3 +7,10 @@ claims:
   - {claim_id: signed-algebraic-literal, value: -1, artifact_path: docs/manuscript/03_methods.md}
   - {claim_id: native-graphical-abstract-max-height, value: 0.65, artifact_path: docs/manuscript/01_abstract.md}
   - {claim_id: native-plot-max-height, value: 0.78, artifact_path: docs/manuscript/04a_corpus_and_networks.md}
+  # The outbred single-father example assigns 1/2 through the father and 1/4 through the mother.
+  - {claim_id: single-father-sister-relatedness, value: 0.75, artifact_path: docs/manuscript/02_introduction.md}
+  # The floor of sqrt(n) first reaches five at 25 contexts.
+  - {claim_id: five-cluster-minimum, value: 25, artifact_path: src/analysis/semantic_entropy.py}
+  # The network-reading study fixes a four-size vocabulary grid.
+  - {claim_id: network-vocabulary-25, value: 25, artifact_path: research/network_reading/study.py}
+  - {claim_id: network-vocabulary-75, value: 75, artifact_path: research/network_reading/study.py}

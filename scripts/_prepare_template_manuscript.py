@@ -9,9 +9,12 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs/manuscript"
 OUTPUT = ROOT / "output"
+EDITION = "59a7c98589311be755f0f64f8518a6dbec1dd048"  # v1.3.1
 REVIEW = OUTPUT / "review-v1.3.1-20261009/variables-v1.3.1-candidate.json"
 NETWORK = OUTPUT / "extensions/network_reading"
 FIGURE = re.compile(
@@ -62,20 +65,30 @@ def portable_figure_record(filename: str, label: str, caption: str, digest: str)
     }
 
 
-def load_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def verify_hash(path: Path, expected: str) -> None:
-    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+def verify_hash(data: bytes, expected: str, path: Path) -> None:
+    """Reject a plot or network report that differs from the retained receipt."""
+    if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError(f"Retained artifact did not match its receipt: {path}")
 
 
-def retained_variables() -> dict[str, str]:
-    values = load_json(REVIEW)
+def retained_bytes(path: Path, inventory: dict[str, str]) -> bytes:
+    """Read a pinned Git blob, independent of the checkout's current analysis."""
+    relative = path.relative_to(ROOT).as_posix()
+    data = subprocess.check_output(
+        ["git", "--no-replace-objects", "cat-file", "blob", f"{EDITION}:{relative}"], cwd=ROOT
+    )
+    inventory[relative] = hashlib.sha256(data).hexdigest()
+    return data
+
+
+def retained_variables(inventory: dict[str, str]) -> dict[str, str]:
+    """Bind the variable snapshot and network report to the same paper revision."""
+    values = json.loads(retained_bytes(REVIEW, inventory))
     report = NETWORK / "network_reading.json"
-    verify_hash(report, load_json(NETWORK / "receipt.json")["outputs"][report.name])
-    reading = load_json(report)
+    receipt = json.loads(retained_bytes(NETWORK / "receipt.json", inventory))
+    data = retained_bytes(report, inventory)
+    verify_hash(data, receipt["outputs"][report.name], report)
+    reading = json.loads(data)
     base, strict = [
         next(row for row in reading["cells"] if row["terms"] == 100 and row["threshold_documents"] == threshold)
         for threshold in (1, 20)
@@ -111,11 +124,38 @@ def convert_table(match: re.Match[str]) -> str:
     return "\n".join(rows) + f"\n\n: {caption} {{#tbl:{label}}}"
 
 
+def numeric_evidence(values: dict[str, str]) -> dict:
+    """Expose retained numeric tokens to Template without rounding the displayed text."""
+    metrics = {}
+    for key, value in values.items():
+        if re.fullmatch(r"-?[0-9]+", value):
+            metrics[key] = int(value)
+        elif re.fullmatch(r"-?[0-9]+\.[0-9]+", value):
+            metrics[key] = float(value)
+        elif match := re.fullmatch(r"([<>])([0-9]+\.[0-9]+)", value):
+            # A reporting bound is not a point estimate.
+            metrics[key] = {"relation": match[1], "bound": float(match[2])}
+    return metrics
+
+
+def portable_config(config: str, retained: str) -> str:
+    """Use the tagged paper identity and bind validation to the generated roster."""
+    current = yaml.safe_load(config)
+    edition = yaml.safe_load(retained)
+    current.pop("files", None)
+    current["paper"] = edition["paper"]
+    current["paper"]["date"] = f"Template reproduction from retained v{edition['paper']['version']} evidence"
+    current["publication"] = {"doi": edition["publication"]["doi"]}
+    markers = "# Project-resolved config\n# Generated manuscript ordering\n"
+    return markers + yaml.safe_dump(current, sort_keys=False, allow_unicode=True)
+
+
 def prepare() -> None:
-    values = retained_variables()
-    native_registry = json.loads(subprocess.check_output(
-        ["git", "show", "HEAD:output/figures/figure_registry.json"], cwd=ROOT
-    ))
+    if OUTPUT.exists():
+        raise FileExistsError("Use a clean sparse worktree without output/.")
+    inventory: dict[str, str] = {}
+    values = retained_variables(inventory)
+    native_registry = json.loads(retained_bytes(OUTPUT / "figures/figure_registry.json", inventory))
     sections = {}
     figures = {}
     portable_registry = {}
@@ -136,16 +176,20 @@ def prepare() -> None:
                 if entry["filename"] == path.name
             )
         else:
-            digest = load_json(path.parent / "receipt.json")["outputs"][path.name]
-        verify_hash(path, digest)
-        figures[path.name] = path
+            receipt = json.loads(retained_bytes(path.parent / "receipt.json", inventory))
+            digest = receipt["outputs"][path.name]
+        data = retained_bytes(path, inventory)
+        verify_hash(data, digest, path)
+        figures[path.name] = data
         portable_registry[label] = portable_figure_record(path.name, label, caption, digest)
         return f"![{caption}](../figures/{path.name}){{#{label} width=85%}}"
 
     for path in sorted(SOURCE.glob("*.md")):
         if not re.fullmatch(r"(?:\d\d|S\d\d)[a-z]?_.+\.md", path.name):
             continue
-        text = TOKEN.sub(fill, path.read_text(encoding="utf-8"))
+        # A comma without a space makes F(5,350) look like one thousands-grouped number.
+        source = path.read_text(encoding="utf-8").replace("{{ANOVA_DF1}},{{ANOVA_DF2}}", "{{ANOVA_DF1}}, {{ANOVA_DF2}}")
+        text = TOKEN.sub(fill, source)
         text = FIGURE.sub(figure, text)
         if r"\begin{figure}" in text:
             raise ValueError(f"Unconverted figure in {path.name}")
@@ -169,23 +213,23 @@ def prepare() -> None:
 
     destination = OUTPUT / "manuscript"
     registry_path = OUTPUT / "figures/figure_registry.json"
-    if registry_path.exists():
-        raise FileExistsError("Use a clean sparse worktree without the native figure registry.")
+    retained = retained_bytes(SOURCE / "config.yaml", inventory).decode("utf-8")
+    OUTPUT.mkdir()
     destination.mkdir()
+    registry_path.parent.mkdir()
     for name, text in sections.items():
         (destination / name).write_text(text, encoding="utf-8")
     for name in ("preamble.md", "references.bib"):
         shutil.copyfile(SOURCE / name, destination / name)
     config = (SOURCE / "config.yaml").read_text(encoding="utf-8")
-    config = re.sub(r"^  (?:version_doi|zenodo_record_url):.*\n", "", config, flags=re.MULTILINE)
-    config = re.sub(r'^  date:.*$', '  date: "Template reproduction from retained v1.3.1 evidence"', config, flags=re.MULTILINE)
-    (destination / "config.yaml").write_text("# Project-resolved config\n" + config, encoding="utf-8")
-    for name, path in figures.items():
-        target = OUTPUT / "figures" / name
-        if path != target:
-            shutil.copyfile(path, target)
+    (destination / "config.yaml").write_text(portable_config(config, retained), encoding="utf-8")
+    for name, data in figures.items():
+        (registry_path.parent / name).write_bytes(data)
+    sources = {"commit": EDITION, "sha256": inventory}
+    (OUTPUT / "manuscript-sources.json").write_text(json.dumps(sources, indent=2) + "\n", encoding="utf-8")
     registry_path.write_text(json.dumps(portable_registry, indent=2) + "\n", encoding="utf-8")
     (OUTPUT / "manuscript-values.json").write_text(json.dumps(used_values, indent=2) + "\n")
+    (OUTPUT / "manuscript-metrics.json").write_text(json.dumps(numeric_evidence(used_values), indent=2) + "\n")
     print(f"Prepared {len(sections)} sections, {len(used_values)} variables and {len(figures)} figures.")
 
 

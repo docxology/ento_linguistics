@@ -57,6 +57,29 @@ class TestCalculateDescriptiveStats:
 class TestTTest:
     """Test t-test functionality."""
 
+    @pytest.mark.parametrize("alternative", ["two_sided", "GREATER", ""])
+    @pytest.mark.parametrize("mode", ["singleton", "one", "welch", "pooled"])
+    def test_invalid_alternative(self, mode: str, alternative: str) -> None:
+        """Reject typos even when the sample is too short to compute t."""
+        x = np.array([1.0]) if mode == "singleton" else np.array([1.0, 2.0, 5.0])
+        y = np.array([2.0, 3.0, 4.0, 6.0]) if mode in ("welch", "pooled") else None
+        with pytest.raises(ValueError, match="alternative"):
+            t_test(x, y, alternative=alternative, equal_var=mode == "pooled")
+
+    @pytest.mark.parametrize("alternative", ["two-sided", "greater", "less"])
+    def test_valid_alternatives_match_scipy(self, alternative: str) -> None:
+        """Check the actual tail probabilities under all three variance models."""
+        from scipy.stats import ttest_1samp, ttest_ind
+
+        x = np.array([1.0, 2.0, 5.0])
+        y = np.array([2.0, 3.0, 4.0, 6.0])
+        one = t_test(x, mu=2.0, alternative=alternative)
+        assert one["p_value"] == pytest.approx(ttest_1samp(x, 2.0, alternative=alternative).pvalue)
+        for pooled in (False, True):
+            two = t_test(x, y, alternative=alternative, equal_var=pooled)
+            expected = ttest_ind(x, y, equal_var=pooled, alternative=alternative)
+            assert two["p_value"] == pytest.approx(expected.pvalue)
+
     def test_one_sample_test(self):
         """Test one-sample t-test with value assertions."""
         sample = np.array([1, 2, 3, 4, 5])
@@ -121,6 +144,48 @@ class TestTTest:
 
 class TestCalculateCorrelation:
     """Test correlation calculation."""
+
+    @pytest.mark.parametrize("sign", [-1, 1])
+    @pytest.mark.parametrize("step", [1.0, 3.0])
+    def test_pearson_two_pairs(self, sign: int, step: float) -> None:
+        """For n=2, even a perfect r leaves zero residual degrees of freedom."""
+        x = np.array([0.0, step])
+        result = calculate_correlation(x, sign * x)
+        assert result["correlation"] == pytest.approx(sign)
+        assert np.isnan(result["p_value"])
+        assert "at least 3" in result["warning"]
+
+    @pytest.mark.parametrize("n", [0, 1])
+    def test_pearson_too_few_pairs(self, n: int) -> None:
+        x = np.arange(n)
+        result = calculate_correlation(x, x)
+        assert np.isnan(result["correlation"])
+        assert np.isnan(result["p_value"])
+        assert "at least 2" in result["warning"]
+
+    @pytest.mark.parametrize("sign", [-1, 1])
+    def test_pearson_perfect_with_residual_df(self, sign: int) -> None:
+        x = np.array([-1.0, 0.0, 1.0])
+        result = calculate_correlation(x, sign * x)
+        assert result["correlation"] == pytest.approx(sign)
+        assert result["p_value"] == pytest.approx(0.0)
+        assert "warning" not in result
+
+    def test_pearson_nonperfect_with_one_residual_df(self) -> None:
+        """r=1/2 gives |t|=1/sqrt(3) and two-sided p=2/3 under t(1)."""
+        result = calculate_correlation(np.array([0, 1, 2]), np.array([0, 2, 1]))
+        assert result["correlation"] == pytest.approx(0.5)
+        assert result["p_value"] == pytest.approx(2 / 3)
+
+    def test_two_pairs_spearman_keeps_scipy_behavior(self) -> None:
+        from scipy.stats import spearmanr
+
+        x = np.array([0, 3])
+        expected = spearmanr(x, -x)
+        result = calculate_correlation(x, -x, method="spearman")
+        assert result["method"] == "spearman"
+        assert result["correlation"] == pytest.approx(expected.statistic)
+        np.testing.assert_allclose(result["p_value"], expected.pvalue, equal_nan=True)
 
     def test_pearson_correlation(self):
         """Test Pearson correlation."""

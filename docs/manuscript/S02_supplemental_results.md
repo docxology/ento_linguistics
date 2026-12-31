@@ -202,7 +202,7 @@ Figures \ref{fig:statistical_analysis}--\ref{fig:arxiv_analysis} summarize the h
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../output/figures/fulltext_analysis.png}
-\caption{Separate PMC full-text statistics over all stored records by default. Extraction thresholds and context distributions differ from the abstract layer. Nominal intervals and multiplicity-adjusted threshold flags remain exploratory.}
+\caption{PMC full-text statistics for {{FULLTEXT_DOCUMENTS}} of {{FULLTEXT_STORED_RECORDS}} stored records. The title filter excluded {{FULLTEXT_EXCLUDED_NOTICES}} editorial notices or retracted items. Extraction thresholds and context distributions differ from the abstract layer. Nominal intervals and multiplicity-adjusted threshold flags remain exploratory.}
 \label{fig:fulltext_analysis}
 \end{figure}
 

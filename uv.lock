@@ -707,7 +707,7 @@ wheels = [
 
 [[package]]
 name = "ento-linguistic-research"
-version = "1.0.0"
+version = "2026.12.31"
 source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
