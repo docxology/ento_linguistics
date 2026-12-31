@@ -915,12 +915,6 @@ class DomainAnalyzer:
 
         from core.nltk_resources import trusted_regex_timeout
 
-        # Tokenize every text once; reuse the sentence lists for all terms.
-        # The local corpus is trusted, and large OCR documents can legitimately
-        # exceed NLTK's default regex timeout during sentence splitting.
-        with trusted_regex_timeout():
-            tokenized_texts = [sent_tokenize(text) for text in texts]
-
         # ── Inverted part-token index (pruning only; regex decides) ──
         part_re = re.compile(r"[a-z0-9]+")
         term_keys: list[str] = [term.text.lower() for term in terms]
@@ -935,7 +929,10 @@ class DomainAnalyzer:
         # order so the regex scan below sees the same sentence sequence
         # the naive per-text loop would.
         candidates: dict[str, list[list[str]]] = {key: [] for key in dict.fromkeys(term_keys)}
-        for sentences in tokenized_texts:
+        # Split each trusted OCR document once and retain only candidate sentences.
+        for text in texts:
+            with trusted_regex_timeout():
+                sentences = sent_tokenize(text)
             matched_in_text: dict[str, list[str]] = defaultdict(list)
             for sentence in sentences:
                 sentence_parts = set(part_re.findall(sentence.lower()))

@@ -1,11 +1,61 @@
 """Content provenance and tamper controls using real files."""
 
+import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
-from core.provenance import files_sha256, records_sha256, validate_analysis_manifest, write_analysis_manifest
+from core.provenance import (
+    _framed_record,
+    files_sha256,
+    records_sha256,
+    validate_analysis_manifest,
+    write_analysis_manifest,
+)
+
+
+@pytest.mark.parametrize("size", [1_048_575, 1_048_576, 1_048_577])
+def test_record_framing_at_spill_boundary(size: int) -> None:
+    # Include quotes, 4-byte Unicode and an escaped control in the UTF-8 byte count.
+    record = "🌍\n" + "a" * (size - 8)
+    payload = json.dumps(record, ensure_ascii=False).encode("utf-8")
+    assert len(payload) == size
+    assert b"".join(_framed_record(record)) == size.to_bytes(8, "big") + payload
+
+
+def test_nested_record_stream_matches_original_bytes_and_digest() -> None:
+    records = [
+        None,
+        True,
+        False,
+        0,
+        -0.0,
+        1e-12,
+        [],
+        {},
+        "é",
+        "e\u0301",
+        ('"', "\\", "\x00"),
+        {"b": [1, False], "a": {"z": -23, "é": "🌍"}},
+        [{"full_text": "Ā" * 4096, "index": i} for i in range(160)],
+    ]
+    expected = hashlib.sha256()
+    for record in records:
+        payload = json.dumps(
+            record, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+        framed = len(payload).to_bytes(8, "big") + payload
+        assert b"".join(_framed_record(record)) == framed
+        expected.update(framed)
+    assert records_sha256(iter(records)) == expected.hexdigest()
+    assert records_sha256(iter(())) == hashlib.sha256().hexdigest()
+
+
+@pytest.mark.parametrize("invalid", [float("nan"), float("inf"), float("-inf")])
+def test_invalid_value_after_spill_rejects_record(invalid: float) -> None:
+    with pytest.raises(ValueError):
+        records_sha256([["x" * 1_048_576, invalid]])
 
 
 def test_record_signatures_bind_order_and_text():

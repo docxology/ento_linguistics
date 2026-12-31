@@ -22,7 +22,21 @@ Occurrence-context framing proportions share the same definition across abstract
 
 Welch and ANOVA calculations remain exploratory because terms and groups share observations. BH corrections address their numerical comparison family, without repairing dependence or source selection. Confirmation requires a document-level sampling model and independent annotation.
 
-BHL literal rates, extraction, and framing cover all stored documents by default. Records and cleaned era text are held in memory; counting and framing work per document without a corpus-wide token-position map. Memory is still proportional to stored text, not constant in corpus size. Entropy evaluates the twenty most frequent candidates per era using sentence contexts from the full era corpus. An explicit development character budget can select whole documents; its fingerprint and coverage prevent treating that run as complete. PMC discourse uses a deterministic text sample. These bounded components must remain distinct from full-document extraction and framing.
+BHL literal rates, extraction, and framing cover all stored documents by default. The manuscript and standalone disk readers copy each shard in order to a private temporary file. Set TMPDIR to a trusted directory with free space for the complete normalized JSON record stream and the largest serialized era. The build retains one era for literal analysis and releases each raw record as it creates the cleaned texts in order. With ENTO_ANALYSIS_WORKERS=1, token counters are merged one document at a time. Sentence splitting retains candidate contexts for all twenty terms. Memory still scales with the largest era, per-document tokenization and the retained contexts. Callers that supply a list keep that list in memory. Entropy evaluates the twenty most frequent candidates per era using sentence contexts from the full era corpus. An explicit development character budget can select whole documents; its fingerprint and coverage prevent treating that run as complete. PMC discourse uses a deterministic text sample. These bounded components must remain distinct from full-document extraction and framing.
+
+## Rebuild the archived BHL layer
+
+Use CPython 3.11.18 for the recorded archive workflow. In a clean checkout, follow [environment setup](../guides/setup.md) with `--python 3.11.18` on both `uv sync` and `uv run` to override the development interpreter. Exact floating-point agreement with Python 3.15 has not been verified.
+
+From the repository root, leave `FULLTEXT_ANALYSIS_LIMIT` and `BHL_STACK_CHARACTER_BUDGET` unset and run the complete BHL layer with one worker.
+
+~~~bash
+PYTHONPATH=src ENTO_ANALYSIS_WORKERS=1 uv run --frozen --no-sync --python 3.11.18 \
+    python -m pipeline.bhl_analysis --data-dir data/bhl \
+    --checkpoint-dir output/.checkpoints/bhl
+~~~
+
+The command writes `data/bhl/era_term_usage.json`. The artifact records the supplied directory in `source.data_dir`. Passing `data/bhl` explicitly keeps the recorded path relative when the checkout moves. This step rebuilds one layer. Follow the [full workflow](../guides/workflow.md) for the four-layer receipt and manuscript.
 
 ## Content receipts
 

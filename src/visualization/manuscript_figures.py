@@ -13,6 +13,7 @@ import os
 import re
 from collections import Counter
 from collections.abc import Callable
+from contextlib import ExitStack
 from itertools import combinations
 from pathlib import Path
 from typing import Any
@@ -1797,6 +1798,11 @@ def _merge_discourse_sections(data_dir: str, fulltexts_dir: str) -> None:
 # ═══════════════════════════════════════════════════════════════════════
 def ensure_auxiliary_artifacts(root: Path) -> dict[str, dict[str, Any]]:
     """Rebuild BHL/arXiv artifacts when records or implementation change."""
+    with ExitStack() as stack:
+        return _ensure_auxiliary_artifacts(root, stack)
+
+
+def _ensure_auxiliary_artifacts(root: Path, stack: ExitStack) -> dict[str, dict[str, Any]]:
     from core.provenance import analysis_signature, records_sha256
 
     output = {}
@@ -1815,13 +1821,13 @@ def ensure_auxiliary_artifacts(root: Path) -> dict[str, dict[str, Any]]:
             )
         )
     if list(bhl_dir.glob("bhl_shard_*.json")):
-        from pipeline.bhl_analysis import build_artifact, load_corpus_records_for_analysis
+        from pipeline.bhl_artifact import _open_snapshot, build_artifact
 
         sources.append(
             (
                 "bhl_term_usage.png",
                 bhl_dir / "era_term_usage.json",
-                load_corpus_records_for_analysis(bhl_dir),
+                stack.enter_context(_open_snapshot(bhl_dir)),
                 lambda records: build_artifact(bhl_dir, records, root / "output" / ".checkpoints" / "bhl"),
             )
         )

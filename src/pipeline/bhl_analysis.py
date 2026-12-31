@@ -101,6 +101,7 @@ import os
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -438,7 +439,7 @@ def analyze_eras(
 
 
 def analyze_era_stack(
-    era_records: list[dict[str, Any]],
+    era_records: Iterable[dict[str, Any]],
     min_term_frequency: int = OCR_MIN_TERM_FREQUENCY,
     entropy_top_terms: int = ENTROPY_TOP_TERMS,
 ) -> dict[str, Any]:
@@ -482,7 +483,13 @@ def analyze_era_stack(
     extractor = TerminologyExtractor()
     _framing_worker_init()
     counts: Counter = Counter()
-    for counter in map_ordered(_framing_count_tokens_task, cleaned, initializer=_framing_worker_init):
+    # The single-worker path can merge and release one Counter at a time.
+    counters: Iterable[Counter]
+    if os.environ.get("ENTO_ANALYSIS_WORKERS") == "1":
+        counters = map(_framing_count_tokens_task, cleaned)
+    else:
+        counters = map_ordered(_framing_count_tokens_task, cleaned, initializer=_framing_worker_init)
+    for counter in counters:
         counts.update(counter)
     terms = {
         name: Term(text=name, lemma=name, frequency=counts[name], domains=extractor.classify_term_domains(name))

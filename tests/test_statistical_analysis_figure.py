@@ -206,11 +206,11 @@ class TestPlotStatisticalAnalysisContract:
 class TestPlotStatisticalAnalysisFontFloor:
     """Every text element in the rendered figure honours the 16 pt floor."""
 
-    def test_all_text_artists_meet_font_floor(self, stats_artifact, monkeypatch):
+    def test_all_text_artists_meet_font_floor(self, stats_artifact, tmp_path, monkeypatch):
         """Titles, labels, ticks, annotations and legend text are >= MIN_FONT."""
         _capture_figure(monkeypatch)
         try:
-            plot_statistical_analysis(stats_artifact, "/tmp/unused_psa")
+            plot_statistical_analysis(stats_artifact, str(tmp_path))
             fig = _last_figure()
             texts = [
                 t
@@ -231,11 +231,11 @@ class TestPlotStatisticalAnalysisFontFloor:
 class TestPlotStatisticalAnalysisPanels:
     """Panel content: entropy bars, effect sizes, ANOVA summary."""
 
-    def test_entropy_bars_annotate_n(self, stats_artifact, monkeypatch):
+    def test_entropy_bars_annotate_n(self, stats_artifact, tmp_path, monkeypatch):
         """Panel (a) shows one bar per domain with an n=<n_terms> annotation."""
         _capture_figure(monkeypatch)
         try:
-            plot_statistical_analysis(stats_artifact, "/tmp/unused_psa")
+            plot_statistical_analysis(stats_artifact, str(tmp_path))
             fig = _last_figure()
             ax = _axes_by_title(fig)["Domain Entropy"]
             descriptives = stats_artifact["descriptives"]
@@ -258,11 +258,11 @@ class TestPlotStatisticalAnalysisPanels:
         finally:
             plt.close("all")
 
-    def test_effect_sizes_significance_coding(self, stats_artifact, monkeypatch):
+    def test_effect_sizes_significance_coding(self, stats_artifact, tmp_path, monkeypatch):
         """Panel (b) codes BH-significant comparisons vermillion, others blue."""
         _capture_figure(monkeypatch)
         try:
-            plot_statistical_analysis(stats_artifact, "/tmp/unused_psa")
+            plot_statistical_analysis(stats_artifact, str(tmp_path))
             fig = _last_figure()
             ax = _axes_by_title(fig)["Pairwise Effect Sizes"]
 
@@ -279,11 +279,11 @@ class TestPlotStatisticalAnalysisPanels:
         finally:
             plt.close("all")
 
-    def test_effect_sizes_show_cohens_d_values(self, stats_artifact, monkeypatch):
+    def test_effect_sizes_show_cohens_d_values(self, stats_artifact, tmp_path, monkeypatch):
         """Panel (b) labels each bar with its Cohen's d value."""
         _capture_figure(monkeypatch)
         try:
-            plot_statistical_analysis(stats_artifact, "/tmp/unused_psa")
+            plot_statistical_analysis(stats_artifact, str(tmp_path))
             fig = _last_figure()
             ax = _axes_by_title(fig)["Pairwise Effect Sizes"]
             labels = {t.get_text() for t in ax.texts}
@@ -292,11 +292,11 @@ class TestPlotStatisticalAnalysisPanels:
         finally:
             plt.close("all")
 
-    def test_anova_summary_panel_content(self, stats_artifact, monkeypatch):
+    def test_anova_summary_panel_content(self, stats_artifact, tmp_path, monkeypatch):
         """Panel (c) reports F, df, p and eta^2 from the artifact."""
         _capture_figure(monkeypatch)
         try:
-            plot_statistical_analysis(stats_artifact, "/tmp/unused_psa")
+            plot_statistical_analysis(stats_artifact, str(tmp_path))
             fig = _last_figure()
             summary_axes = [
                 ax
@@ -314,11 +314,11 @@ class TestPlotStatisticalAnalysisPanels:
         finally:
             plt.close("all")
 
-    def test_legend_codes_significance(self, stats_artifact, monkeypatch):
+    def test_legend_codes_significance(self, stats_artifact, tmp_path, monkeypatch):
         """Panel (b) legend explains the colourblind-safe significance coding."""
         _capture_figure(monkeypatch)
         try:
-            plot_statistical_analysis(stats_artifact, "/tmp/unused_psa")
+            plot_statistical_analysis(stats_artifact, str(tmp_path))
             fig = _last_figure()
             ax = _axes_by_title(fig)["Pairwise Effect Sizes"]
             legend_labels = {t.get_text() for t in ax.get_legend().get_texts()}

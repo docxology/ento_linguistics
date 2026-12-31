@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased — maintenance
 
+- Read BHL shards in order through temporary storage and process one document at a time for sentence selection and single-worker token counts. Stream provenance hashes without assembling an entire era in memory. Regenerate affected outputs and check their receipts before publication.
+- Pin CI actions and Ruff, install Pandoc and the pinned NLTK resources for tests, and give each statistical figure test its own output directory.
+- Align the CodeMeta license with CC BY-NC 4.0. The published v1.3.1 release and DOI are unchanged.
+
 - Remove the obsolete one-shot Zenodo replay workflow (`.github/workflows/zenodo-sync.yml` and its `zenodo_v1.1.0_payload.json`). Its guard waited for Zenodo to list version `v1.1.0`, which the concept record never listed (it lists 1.1.1, 1.2.0, 1.2.1, v1 and 1.3.1), so the 30-minute schedule replayed the v1.1.0 release event indefinitely. No analysis input, receipt or published artifact changes.
 - Correct dead and stale documentation references: the ESA common-names URL in `docs/manuscript/references.bib` (`better-common-names` 404s; the live page is `entsoc.org/publications/common-names`), the `[1.1.1]` version DOI in this file (it pointed at the concept DOI instead of doi:10.5281/zenodo.22902510), the positional script reference in `scripts/README.md`, and the `pyproject.toml` comments that claimed settings were inherited from a root workspace `pyproject.toml`, which does not exist for this standalone repository. Dependency constraints and `uv.lock` are unchanged, so stored receipts still verify. The published v1.3.1 PDF keeps its identity; a later render picks up the corrected link.
 
