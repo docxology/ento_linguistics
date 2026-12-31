@@ -12,7 +12,9 @@ PYTHONPATH=src uv run python -m pipeline.corpus_audit --require-analysis
 uv run python scripts/_render_pdf_override.py --strict-templates
 ~~~
 
-`scripts/verify.py` is the local quality gate: it validates the analysis manifest and both network-extension receipts, then runs the full test suite with the configured 90% combined statement/branch coverage floor. Use `--skip-tests` for a receipt-only check. Hosted CI is not configured, so run this gate (or the underlying `uv run pytest tests/ --cov=src --cov-report=term-missing` command) before pushing.
+Run `scripts/verify.py` before pushing. It checks the analysis manifest, the main and sensitivity network-robustness receipts, and the network-reading receipt. It then runs the full suite with a 90% combined statement/branch coverage floor. Use `--skip-tests` for the four receipt checks alone.
+
+The [CI workflow](../../.github/workflows/ci.yml) checks lint, package versions, the test suite and API documentation on pull requests and pushes to `main`. See the [verification matrix](../verification.md) for the software, paper and manuscript checks.
 
 Keep tests and regeneration sequential: some historical tests inspect generated artifacts. Development and manuscript builds must use the same source snapshot. The full analysis command regenerates figures and small data exports, preserves fingerprint-checked expensive caches, and rebuilds auxiliary source layers when their inputs or implementation change.
 

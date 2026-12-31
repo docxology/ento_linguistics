@@ -95,7 +95,7 @@ The build writes [output/pdf/ento_linguistics_combined.pdf](output/pdf/ento_ling
 uv run python scripts/verify.py
 ~~~
 
-`scripts/verify.py` runs the full test suite with the configured 90% combined statement/branch coverage floor and validates the analysis manifest plus both network-extension receipts. Hosted CI is not available for this repository, so run the gate before pushing; `--skip-tests` checks only the receipts. The same suite can be run directly with `uv run pytest tests/ --cov=src --cov-report=term-missing`.
+Run the [local verification checks](docs/verification.md) before pushing. The gate validates four data receipts and runs the full test suite with a 90% combined statement/branch coverage floor. Use `--skip-tests` to check only the receipts. Pull requests also run [CI](.github/workflows/ci.yml) and [manuscript validation](.github/workflows/manuscript-validation.yml).
 
 Run tests and generation sequentially. The published v1.2.1 validation run recorded **1,802 passed, eight external-template skips, and 91.45% combined coverage**; these are captured results, not a claim that every later checkout has been rerun. The v1.3.0 full run passed **1,833 tests with eight skips and 91.98% combined coverage**; the v1.3.1 release run passed **1,856 tests with eight skips and 91.99% combined coverage** (see [release verification](docs/reference/release-v1.3.1.md)). Earlier independent approvals retain their exact candidate scope.
 
