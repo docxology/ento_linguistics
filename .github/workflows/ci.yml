@@ -21,7 +21,7 @@ jobs:
       - name: Install locked development environment
         run: uv sync --frozen --extra dev
       - name: Lint
-        run: uv run --frozen --no-sync ruff check src tests scripts --select E9,F
+        run: uv tool run ruff@0.17.8 check src tests scripts --select E9,F
       - name: Test package/version contracts
         run: uv run --frozen --no-sync pytest -q tests/test_package_imports.py tests/test_version_consistency.py
       - name: Run test suite
