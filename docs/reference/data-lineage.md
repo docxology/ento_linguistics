@@ -7,7 +7,7 @@ Current data lineage is content-bound rather than a fixed historical row count. 
 | Layer | Stored source | Analysis | Boundary |
 |-------|---------------|----------|----------|
 | Abstracts | *data/corpus/abstracts.json*, digest-indexed provenance | *output/data/statistical_analysis.json* and headline exports | Only digest-identified PubMed strings enter headline analysis; originals remain archived |
-| PMC | *data/fulltexts/fulltexts_*.json* and provenance | *output/data/fulltext_analysis.json* | All stored records by default; explicit discourse sampling and development limit |
+| PMC | *data/fulltexts/fulltexts_*.json* and provenance | *output/data/fulltext_analysis.json* | Exclude editorial notices and retracted items by title before analysis. Discourse sampling and optional development limits apply separately. |
 | arXiv | *data/corpus/arxiv_records.json* and nested provenance records | *data/corpus/arxiv_analysis.json* | Separate preprint layer |
 | BHL | *data/bhl/bhl_shard_*.json* and provenance | *data/bhl/era_term_usage.json* | All documents for literal rates, extraction and framing by default; twenty-term entropy sample per era |
 | Network-reading diagnostic | Identified abstract incidence and the same frequency-ranked 100-term vocabulary | *output/extensions/network_reading/network_reading.json* and separate *receipt.json* | Declared vocabulary/threshold grid; isolates retained; deterministic representation sensitivity, not a null or biological network |

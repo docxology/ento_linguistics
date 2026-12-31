@@ -176,7 +176,7 @@
     }
   },
   "corpus_fingerprint": {
-    "analysis_signature": "6dcd35b804607e19001efb3d31f83ac27bbbddf36e0c151bf1e6e5a0389fce3e",
+    "analysis_signature": "4750ee5ce84f804d4fb1c07b82d662e0e2b258ac0c799048afbdc6abb749e19b",
     "record_count": 61,
     "records_sha256": "ea83d4d890eb09e7a0adde59e61f3c0c290175f92ae6622c4623e7bbf4a66db2"
   },
@@ -1308,7 +1308,7 @@
       "proportion": 0.0
     }
   },
-  "generated": "2026-12-31T10:06:10+00:00",
+  "generated": "2026-12-31T11:38:18+00:00",
   "interpretation": {
     "cace": "heuristic scores; absent or insufficient entropy is not evidence of clarity",
     "causality": "lexical matches and cluster entropy do not measure causal framing or semantic drift",

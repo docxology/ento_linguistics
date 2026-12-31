@@ -7,7 +7,7 @@ ambiguity distributions, and cross-domain significance in scientific discourse.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, NotRequired, TypedDict
 
 import numpy as np
 from scipy.stats import f as f_dist
@@ -132,13 +132,28 @@ def cohens_d(x: np.ndarray, y: np.ndarray, correction: bool = True) -> float:
     return float(d)
 
 
+class _TTestResult(TypedDict):
+    t_statistic: float
+    p_value: float
+    degrees_of_freedom: float
+    alternative: str
+    warning: NotRequired[str]
+
+
+class _CorrelationResult(TypedDict):
+    correlation: float
+    p_value: float
+    method: str
+    warning: NotRequired[str]
+
+
 def t_test(
     sample1: np.ndarray,
     sample2: np.ndarray | None = None,
     mu: float | None = None,
     alternative: str = "two-sided",
     equal_var: bool = False,
-) -> dict[str, float]:
+) -> _TTestResult:
     """Perform t-test.
 
     The two-sample test defaults to Welch's unequal-variances t-test: the
@@ -158,8 +173,16 @@ def t_test(
             t-test.  Ignored for the one-sample test.
 
     Returns:
-        Dictionary with t-statistic, p-value, and degrees of freedom
+        Dictionary with t-statistic, p-value, degrees of freedom and alternative.
+        A one-sample test with fewer than two observations returns NaN for
+        t and p and includes a warning.
+
+    Raises:
+        ValueError: If the alternative hypothesis is unknown.
     """
+    if alternative not in ("two-sided", "greater", "less"):
+        raise ValueError("alternative must be 'two-sided', 'greater' or 'less'")
+
     if sample2 is None:
         # One-sample t-test
         if mu is None:
@@ -230,10 +253,8 @@ def t_test(
         p_value = float(t_dist.sf(abs(t_stat), df) * 2)
     elif alternative == "greater":
         p_value = float(t_dist.sf(t_stat, df))
-    elif alternative == "less":
+    else:  # less
         p_value = float(t_dist.cdf(t_stat, df))
-    else:
-        p_value = float(t_dist.sf(abs(t_stat), df) * 2)
 
     return {
         "t_statistic": float(t_stat),
@@ -243,7 +264,7 @@ def t_test(
     }
 
 
-def calculate_correlation(x: np.ndarray, y: np.ndarray, method: str = "pearson") -> dict[str, float]:
+def calculate_correlation(x: np.ndarray, y: np.ndarray, method: str = "pearson") -> _CorrelationResult:
     """Calculate correlation between two variables.
 
     Args:
@@ -252,12 +273,27 @@ def calculate_correlation(x: np.ndarray, y: np.ndarray, method: str = "pearson")
         method: Correlation method (pearson, spearman)
 
     Returns:
-        Dictionary with correlation coefficient and p-value
+        The coefficient and two-sided p-value. Pearson uses the t test
+        with n - 2 degrees of freedom. With two nonconstant pairs the
+        coefficient is defined but the test is unavailable. With fewer
+        pairs or a constant input, neither quantity is defined. Undefined
+        Pearson results are NaN with a warning. Spearman uses SciPy.
+
+    Raises:
+        ValueError: If lengths differ or the method is unknown.
     """
     if len(x) != len(y):
         raise ValueError("x and y must have the same length")
 
     if method == "pearson":
+        n = len(x)
+        if n < 2:
+            return {
+                "correlation": float("nan"),
+                "p_value": float("nan"),
+                "method": method,
+                "warning": "Pearson correlation requires at least 2 pairs",
+            }
         # Pearson correlation with guard for constant inputs (which produce NaN)
         if np.std(x, ddof=1) == 0 or np.std(y, ddof=1) == 0:
             # Zero variance: correlation is mathematically undefined, not 0.
@@ -269,8 +305,16 @@ def calculate_correlation(x: np.ndarray, y: np.ndarray, method: str = "pearson")
                 "method": method,
                 "warning": "constant input; correlation undefined",
             }
-        else:
-            correlation = np.corrcoef(x, y)[0, 1]
+        correlation = np.corrcoef(x, y)[0, 1]
+        if n == 2:
+            # Two nonconstant pairs determine a line exactly, leaving no
+            # residual degrees of freedom even when |r| rounds below 1.
+            return {
+                "correlation": float(correlation),
+                "p_value": float("nan"),
+                "method": method,
+                "warning": "Pearson t test requires at least 3 pairs",
+            }
     elif method == "spearman":
         # Spearman rank correlation
         from scipy.stats import spearmanr
@@ -284,8 +328,7 @@ def calculate_correlation(x: np.ndarray, y: np.ndarray, method: str = "pearson")
     else:
         raise ValueError(f"Unknown method: {method}")
 
-    # Compute p-value for Pearson correlation via t-distribution
-    n = len(x)
+    # Pearson t = r * sqrt((n - 2) / (1 - r**2)), with n - 2 > 0.
     if abs(correlation) >= 1.0:
         p_value = 0.0
     else:

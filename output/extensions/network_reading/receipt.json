@@ -4,8 +4,8 @@
     "data/corpus/provenance.json": "5f8140fd28937285150daf5d6a3e59b4c1b9e7999d90354fa25654c4f25e184e",
     "output/data/extracted_terms.json": "ec79e1296120deba72464db1088e0bb1bc4b98af7a3bb410181d287055e98922",
     "output/data/concept_map_summary.json": "f7c1b2a254f4756cd4223a23b647af93816ba3b7886e6aa1da9e97a2f0eb3c20",
-    "output/data/analysis_manifest.json": "98c90524ff688258c246bfe8d442b1d10090bb97b0ab860fa6b5fc46a8af521d",
-    "uv.lock": "c1118edaf99c0906f30265968bf7b5dd2cedb1d7da9cc12c3567f6e245995c8d",
+    "output/data/analysis_manifest.json": "426fa7077e4c11c7123ee26743db2fada9d2cda16485f9d0ca97dff25d265a0e",
+    "uv.lock": "f98135618c13282cf90cc383b707f761752a718dab4f1dd5742b4a34d4a4304f",
     "research/network_reading/study.py": "d379227a7b4ed020e069cad5043ecae13ba923419fff71cf0103bd10a420d80b",
     "research/network_robustness/study.py": "604616ffab8713e6ce725255e75de58a5b8c17d1dd200dbe21e931b981c97f0c",
     "research/network_robustness/model.py": "e64ac047264ca0868b850eb5228c0485872aeabcab9c33541646d2d594b2ab04"

@@ -2,16 +2,23 @@
 
 All notable changes to the Ento-Linguistics project are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Concept DOI: [10.5281/zenodo.19574117](https://doi.org/10.5281/zenodo.19574117) — all versions are grouped under the same concept DOI.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and new software development uses [calendar versions](docs/guides/versioning-and-releases.md). Concept DOI: [10.5281/zenodo.19574117](https://doi.org/10.5281/zenodo.19574117) — all versions are grouped under the same concept DOI.
 
-## Unreleased — maintenance
+## Unreleased
+
+## [2026.12.31] (planned)
+
+- Bind the Template reader to the v1.3.1 values and figures together. Keep the preprint metadata separate from the planned software release.
+- Correct the Figure 16 caption to distinguish analyzed PMC full texts from all stored records. Keep the published PDF unchanged.
+- Align the editable lock entry and software metadata with the development version. Keep the published paper citation at v1.3.1.
+- Reject invalid t-test alternatives. Report an unavailable Pearson t-test p-value with a warning for fewer than three pairs and retain the coefficient when defined.
 
 - Read BHL shards in order through temporary storage and process one document at a time for sentence selection and single-worker token counts. Stream provenance hashes without assembling an entire era in memory. Regenerate affected outputs and check their receipts before publication.
 - Pin CI actions and Ruff, install Pandoc and the pinned NLTK resources for tests, and give each statistical figure test its own output directory.
 - Align the CodeMeta license with CC BY-NC 4.0. The published v1.3.1 release and DOI are unchanged.
 
 - Remove the obsolete one-shot Zenodo replay workflow (`.github/workflows/zenodo-sync.yml` and its `zenodo_v1.1.0_payload.json`). Its guard waited for Zenodo to list version `v1.1.0`, which the concept record never listed (it lists 1.1.1, 1.2.0, 1.2.1, v1 and 1.3.1), so the 30-minute schedule replayed the v1.1.0 release event indefinitely. No analysis input, receipt or published artifact changes.
-- Correct dead and stale documentation references: the ESA common-names URL in `docs/manuscript/references.bib` (`better-common-names` 404s; the live page is `entsoc.org/publications/common-names`), the `[1.1.1]` version DOI in this file (it pointed at the concept DOI instead of doi:10.5281/zenodo.22902510), the positional script reference in `scripts/README.md`, and the `pyproject.toml` comments that claimed settings were inherited from a root workspace `pyproject.toml`, which does not exist for this standalone repository. Dependency constraints and `uv.lock` are unchanged, so stored receipts still verify. The published v1.3.1 PDF keeps its identity; a later render picks up the corrected link.
+- Correct dead and stale documentation references: the ESA common-names URL in `docs/manuscript/references.bib` (`better-common-names` 404s; the live page is `entsoc.org/publications/common-names`), the `[1.1.1]` version DOI in this file (it pointed at the concept DOI instead of doi:10.5281/zenodo.22902510), the positional script reference in `scripts/README.md`, and the `pyproject.toml` comments that claimed settings were inherited from a root workspace `pyproject.toml`, which does not exist for this standalone repository. Dependency constraints are unchanged. The published v1.3.1 PDF keeps its identity; a later render picks up the corrected link.
 
 ## [1.3.1] — 2026-10-10
 
